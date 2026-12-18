@@ -85,14 +85,14 @@ export function FacilityShowcase() {
   const activeItem = activeIndex !== null ? visibleItems[activeIndex] ?? null : null;
 
   return (
-    <section className="bg-slate-50 py-20" aria-labelledby="gallery-heading">
+    <section className="py-16" aria-labelledby="gallery-heading">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-blue-700">
               Fasilitas &amp; Lingkungan Belajar
             </p>
-            <h2 id="gallery-heading" className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 id="gallery-heading" className="mt-2 font-serif text-3xl tracking-tight text-[#0B192C] sm:text-4xl">
               Galeri Kampus SMA Negeri XYZ
             </h2>
             <p className="mt-2 text-sm text-slate-700">
