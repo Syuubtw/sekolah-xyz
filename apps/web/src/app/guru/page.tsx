@@ -9,8 +9,12 @@ export const metadata: Metadata = {
   description: 'Daftar tenaga pendidik resmi SMA Negeri XYZ yang tersinkronisasi dari database LMS.',
 };
 
-export default async function GuruPage() {
-  const teachers = await getPublicTeachers();
+export default async function GuruPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const [{ q }, teachers] = await Promise.all([searchParams, getPublicTeachers()]);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -23,7 +27,7 @@ export default async function GuruPage() {
       {teachers === null ? (
         <p className="mt-8 text-sm text-red-800">Gagal memuat direktori guru dari server.</p>
       ) : (
-        <TeacherDirectory teachers={teachers} />
+        <TeacherDirectory teachers={teachers} initialQuery={q ?? ''} />
       )}
     </main>
   );

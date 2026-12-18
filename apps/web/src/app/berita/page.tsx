@@ -9,8 +9,12 @@ export const metadata: Metadata = {
   description: 'Kabar terbaru, pengumuman akademik, dan prestasi siswa SMA Negeri XYZ.',
 };
 
-export default async function BeritaPage() {
-  const posts = await getPublicPosts(30);
+export default async function BeritaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const [{ q }, posts] = await Promise.all([searchParams, getPublicPosts(30)]);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
@@ -23,7 +27,7 @@ export default async function BeritaPage() {
       {posts === null ? (
         <p className="mt-8 text-sm text-red-800">Gagal memuat daftar berita dari server.</p>
       ) : (
-        <PostList posts={posts} />
+        <PostList posts={posts} initialQuery={q ?? ''} />
       )}
     </main>
   );

@@ -13,41 +13,71 @@ const CATEGORIES: Array<{ value: 'ALL' | PostCategory; label: string }> = [
   { value: PostCategory.EVENT, label: 'Event' },
 ];
 
-export function PostList({ posts }: { posts: PublicPostSummary[] }) {
+export function PostList({
+  posts,
+  initialQuery = '',
+}: {
+  posts: PublicPostSummary[];
+  initialQuery?: string;
+}) {
   const [selected, setSelected] = useState<'ALL' | PostCategory>('ALL');
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
-    if (selected === 'ALL') return posts;
-    return posts.filter((p) => p.category === selected);
-  }, [posts, selected]);
+    const q = query.trim().toLowerCase();
+    return posts.filter((p) => {
+      const catMatch = selected === 'ALL' || p.category === selected;
+      const textMatch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+  }, [posts, selected, query]);
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Berita">
-        {CATEGORIES.map((cat) => {
-          const active = selected === cat.value;
-          return (
-            <button
-              key={cat.value}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelected(cat.value)}
-              className={`min-h-[44px] cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
-                active
-                  ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
-                  : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Berita">
+          {CATEGORIES.map((cat) => {
+            const active = selected === cat.value;
+            return (
+              <button
+                key={cat.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelected(cat.value)}
+                className={`min-h-[44px] cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                  active
+                    ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
+                    : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="w-full sm:w-64">
+          <label htmlFor="post-search" className="sr-only">
+            Cari Artikel
+          </label>
+          <input
+            id="post-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Cari judul berita..."
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700"
+          />
+        </div>
       </div>
 
       {filtered.length === 0 ? (
         <p className="mt-8 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-700">
-          Belum ada publikasi pada kategori ini.
+          Belum ada publikasi yang cocok dengan filter Anda.
         </p>
       ) : (
         <ul className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-6 shadow-sm">

@@ -12,8 +12,14 @@ function getInitials(name: string): string {
     .join('');
 }
 
-export function TeacherDirectory({ teachers }: { teachers: PublicTeacher[] }) {
-  const [query, setQuery] = useState('');
+export function TeacherDirectory({
+  teachers,
+  initialQuery = '',
+}: {
+  teachers: PublicTeacher[];
+  initialQuery?: string;
+}) {
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
