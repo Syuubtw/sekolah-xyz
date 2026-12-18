@@ -85,72 +85,89 @@ export function FacilityShowcase() {
   const activeItem = activeIndex !== null ? visibleItems[activeIndex] ?? null : null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="gallery-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold text-blue-700">Fasilitas &amp; Lingkungan Belajar</p>
-          <h2 id="gallery-heading" className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Galeri Kampus SMA Negeri XYZ
-          </h2>
-          <p className="mt-1 text-sm text-slate-700">
-            Pilih kategori atau klik foto untuk melihat tampilan penuh.
-          </p>
+    <section className="bg-slate-50 py-20" aria-labelledby="gallery-heading">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">
+              Fasilitas &amp; Lingkungan Belajar
+            </p>
+            <h2 id="gallery-heading" className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              Galeri Kampus SMA Negeri XYZ
+            </h2>
+            <p className="mt-2 text-sm text-slate-700">
+              Klik foto mana saja untuk melihat detail fasilitas dalam tampilan layar penuh.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Fasilitas">
+            {FILTERS.map((tab) => {
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setFilter(tab);
+                    setActiveIndex(null);
+                  }}
+                  className={`min-h-[44px] cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                    active
+                      ? 'bg-blue-700 text-white shadow-sm'
+                      : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Fasilitas">
-          {FILTERS.map((tab) => {
-            const active = filter === tab;
+        {/* Asymmetric Mosaic Grid */}
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleItems.map((item, idx) => {
+            const isFeatured = idx === 0 && visibleItems.length >= 3;
             return (
               <button
-                key={tab}
+                key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setFilter(tab);
-                  setActiveIndex(null);
-                }}
-                className={`min-h-[44px] cursor-pointer rounded-lg border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
-                  active
-                    ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
-                    : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                onClick={() => setActiveIndex(idx)}
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-slate-900 text-left shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                  isFeatured ? 'md:col-span-2 lg:row-span-2' : ''
                 }`}
               >
-                {tab}
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width={1280}
+                  height={720}
+                  className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+                    isFeatured ? 'aspect-[16/10] lg:h-full' : 'aspect-video'
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <span className="inline-block rounded-md bg-blue-600/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                    {item.category}
+                  </span>
+                  <h3
+                    className={`mt-2 font-bold text-white ${
+                      isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                    {item.subtitle}
+                  </p>
+                </div>
               </button>
             );
           })}
         </div>
-      </div>
-
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleItems.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
-          >
-            <div className="overflow-hidden bg-slate-100">
-              <img
-                src={item.image}
-                alt={item.alt}
-                width={1280}
-                height={720}
-                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="p-5">
-              <span className="inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
-                {item.category}
-              </span>
-              <h3 className="mt-2.5 text-lg font-bold text-slate-900 group-hover:text-blue-700">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{item.subtitle}</p>
-            </div>
-          </button>
-        ))}
       </div>
 
       {activeItem && (
@@ -158,7 +175,7 @@ export function FacilityShowcase() {
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
         >
           <div

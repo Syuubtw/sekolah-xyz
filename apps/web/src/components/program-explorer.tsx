@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 interface ProgramTab {
   id: string;
+  num: string;
   label: string;
   title: string;
   description: string;
@@ -18,66 +19,70 @@ interface ProgramTab {
 const PROGRAMS: ProgramTab[] = [
   {
     id: 'cbt',
+    num: '01',
     label: 'Ujian CBT Digital',
-    title: 'Evaluasi CBT Tahan Banting & Anti-Curang',
+    title: 'Evaluasi CBT Terjadwal & Anti-Curang',
     description:
-      'Setiap paket soal diverifikasi Kepala Sekolah sebelum ujian dimulai. Soal dan opsi diacak per siswa dengan timer server-authoritative dan penyimpanan jawaban otomatis.',
+      'Setiap paket soal diverifikasi oleh Kepala Sekolah sebelum ujian dibuka. Soal dan pilihan jawaban diacak per peserta dengan timer server-authoritative serta penyimpanan jawaban otomatis.',
     image: '/images/computer-cbt.jpg',
     alt: 'Ruang ujian CBT SMA Negeri XYZ',
     highlights: [
-      'Pengacakan urutan soal dan pilihan jawaban per peserta',
-      'Deteksi pindah tab secara langsung di dashboard pengawas',
-      'Penilaian otomatis dan sinkronisasi langsung ke buku nilai',
+      'Pengacakan urutan soal dan opsi jawaban per siswa',
+      'Deteksi pindah tab secara langsung pada layar monitoring guru',
+      'Penilaian otomatis terhubung ke buku nilai dan rapor semester',
     ],
-    ctaLabel: 'Masuk ke Modul CBT',
+    ctaLabel: 'Buka Modul CBT',
     ctaHref: 'http://localhost:3001/cbt',
   },
   {
     id: 'presensi',
+    num: '02',
     label: 'Presensi & BK',
     title: 'Presensi 2 Lapisan & Deteksi Bolos Otomatis',
     description:
-      'Kombinasi presensi harian pagi bersama Wali Kelas dan presensi QR dinamis 30 detik di setiap jam mata pelajaran untuk mencegah siswa membolos di tengah hari.',
+      'Menggabungkan presensi harian pagi bersama Wali Kelas dengan presensi QR dinamis 30 detik di setiap jam pelajaran untuk mendeteksi siswa yang meninggalkan kelas.',
     image: '/images/hero-campus.jpg',
     alt: 'Aktivitas siswa di halaman SMA Negeri XYZ',
     highlights: [
-      'Token QR berganti setiap 30 detik dengan tanda tangan HMAC',
-      'Pengajuan surat izin atau sakit langsung diverifikasi Wali Kelas',
+      'Token QR dinamis berganti setiap 30 detik dengan tanda tangan HMAC',
+      'Pengajuan surat izin dan sakit langsung diverifikasi Wali Kelas',
       'Alert otomatis ke Wali Kelas, Guru BK, dan Orang Tua',
     ],
-    ctaLabel: 'Lihat Portal Presensi',
+    ctaLabel: 'Buka Portal Presensi',
     ctaHref: 'http://localhost:3001/presensi',
   },
   {
     id: 'stem',
+    num: '03',
     label: 'Sains & Literasi',
-    title: 'Pembelajaran Berbasis Riset & Perpustakaan Digital',
+    title: 'Pembelajaran Riset, Laboratorium & Perpustakaan',
     description:
-      'Guru mengunggah modul materi dan tugas terstruktur per kelas. Siswa mengerjakan praktikum di laboratorium sains dan ruang diskusi perpustakaan.',
+      'Guru membagikan modul materi dan tugas terstruktur per kelas. Siswa melaksanakan praktikum di laboratorium sains serta diskusi proyek di perpustakaan digital.',
     image: '/images/library-hall.jpg',
     alt: 'Perpustakaan dan ruang belajar SMA Negeri XYZ',
     highlights: [
-      'Distribusi materi dan pengumpulan tugas terorganisir per mapel',
+      'Distribusi materi dan pengumpulan tugas per mata pelajaran',
       'Pembinaan olimpiade sains bersama pengampu bidang studi',
-      'Kalkulasi nilai akhir transparan dengan bobot tugas, ujian, dan presensi',
+      'Kalkulasi nilai akhir berbobot untuk tugas, ujian, dan presensi',
     ],
-    ctaLabel: 'Kenali Tenaga Pendidik',
+    ctaLabel: 'Lihat Direktori Guru',
     ctaHref: '/guru',
   },
   {
     id: 'keuangan',
-    label: 'Transparansi Kas & SPP',
-    title: 'Buku Kas Kelas Terbuka & Pembayaran SPP Terintegrasi',
+    num: '04',
+    label: 'Kas & Keuangan SPP',
+    title: 'Buku Kas Kelas Terbuka & Pembayaran SPP',
     description:
-      'Pencatatan iuran dan pengeluaran kas kelas dilengkapi bukti nota serta persetujuan Wali Kelas untuk transaksi di atas Rp 100.000, terpisah dari tagihan SPP sekolah.',
+      'Bendahara kelas mencatat iuran dan pengeluaran beserta bukti nota. Pengeluaran di atas Rp 100.000 memerlukan persetujuan Wali Kelas sebelum saldo berkurang.',
     image: '/images/science-lab.jpg',
     alt: 'Fasilitas pendidikan SMA Negeri XYZ',
     highlights: [
       'Murid dapat memantau saldo dan mutasi kas kelas secara terbuka',
-      'Jejak audit permanen tanpa penghapusan data transaksi (Void/Reversal)',
-      'Orang Tua dapat memantau tagihan SPP dan rapor anak secara langsung',
+      'Jejak audit permanen tanpa penghapusan data (Void/Reversal)',
+      'Orang Tua dapat memeriksa status tagihan SPP dan rapor anak',
     ],
-    ctaLabel: 'Buka Portal Keuangan',
+    ctaLabel: 'Buka Portal Kas Kelas',
     ctaHref: 'http://localhost:3001/kas-kelas',
   },
 ];
@@ -87,86 +92,101 @@ export function ProgramExplorer() {
   const current = PROGRAMS.find((p) => p.id === activeId) ?? PROGRAMS[0];
 
   return (
-    <section className="border-y border-slate-200 bg-white py-14" aria-labelledby="programs-heading">
+    <section className="bg-slate-950 py-20 text-white" aria-labelledby="programs-heading">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-blue-700">Ekosistem Sekolah Terpadu</p>
-          <h2 id="programs-heading" className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Jelajahi Layanan Akademik &amp; Tata Kelola
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-sky-400">
+              Ekosistem Sekolah Terpadu
+            </p>
+            <h2 id="programs-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Satu Platform untuk Akademik, Presensi, dan Tata Kelola
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-slate-300">
+            Pilih layanan di bawah untuk melihat bagaimana sistem sekolah mendukung kegiatan belajar mengajar setiap hari.
+          </p>
         </div>
 
-        <div
-          className="mt-6 flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Pilih Layanan Sekolah"
-        >
-          {PROGRAMS.map((tab) => {
-            const active = tab.id === activeId;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveId(tab.id)}
-                className={`min-h-[44px] cursor-pointer rounded-xl border px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
-                  active
-                    ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
-                    : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 grid items-center gap-8 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-md">
-              <img
-                src={current.image}
-                alt={current.alt}
-                width={1280}
-                height={720}
-                className="aspect-video w-full rounded-lg object-cover"
-              />
-            </div>
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          {/* Left Vertical Selector */}
+          <div
+            className="flex flex-col gap-2 lg:col-span-4"
+            role="tablist"
+            aria-label="Pilih Layanan Sekolah"
+          >
+            {PROGRAMS.map((tab) => {
+              const active = tab.id === activeId;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveId(tab.id)}
+                  className={`flex min-h-[64px] cursor-pointer items-center gap-4 rounded-xl border px-4 py-3.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    active
+                      ? 'border-blue-500 bg-blue-900/60 text-white shadow-lg shadow-blue-950/50'
+                      : 'border-slate-800 bg-slate-900/50 text-slate-300 hover:border-slate-700 hover:bg-slate-900 hover:text-white'
+                  }`}
+                >
+                  <span
+                    className={`font-mono text-sm font-bold ${
+                      active ? 'text-sky-300' : 'text-slate-500'
+                    }`}
+                  >
+                    {tab.num}
+                  </span>
+                  <span className="text-base font-bold">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-6">
-            <h3 className="text-2xl font-bold text-slate-900">{current.title}</h3>
-            <p className="mt-3 text-base leading-relaxed text-slate-700">{current.description}</p>
+          {/* Right Feature Showcase */}
+          <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 lg:col-span-8">
+            <img
+              src={current.image}
+              alt={current.alt}
+              width={1280}
+              height={720}
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <div className="p-6 sm:p-8">
+              <h3 className="text-2xl font-bold text-white">{current.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {current.description}
+              </p>
 
-            <ul className="mt-5 space-y-2.5 text-sm text-slate-800">
-              {current.highlights.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-blue-700"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-5 grid gap-2.5 text-sm text-slate-200 sm:grid-cols-1">
+                {current.highlights.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-400"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="mt-6">
-              {current.ctaHref.startsWith('http') ? (
-                <a
-                  href={current.ctaHref}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800"
-                >
-                  {current.ctaLabel}
-                </a>
-              ) : (
-                <Link
-                  href={current.ctaHref}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800"
-                >
-                  {current.ctaLabel}
-                </Link>
-              )}
+              <div className="mt-6 border-t border-slate-800 pt-5">
+                {current.ctaHref.startsWith('http') ? (
+                  <a
+                    href={current.ctaHref}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    {current.ctaLabel}
+                  </a>
+                ) : (
+                  <Link
+                    href={current.ctaHref}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    {current.ctaLabel}
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
