@@ -3,6 +3,7 @@ import { AuthBridgeButton } from '../components/auth-bridge-button';
 import { FacilityShowcase } from '../components/facility-showcase';
 import { FaqAccordion } from '../components/faq-accordion';
 import { HeroSearch } from '../components/hero-search';
+import { LeadershipStructure } from '../components/leadership-structure';
 import { ProgramExplorer } from '../components/program-explorer';
 import { getPublicPosts, getSchoolProfile } from '../lib/public-api';
 
@@ -309,6 +310,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Struktur Kepemimpinan Sekolah */}
+      <LeadershipStructure />
 
       {/* Section F: Asymmetric Facility Showcase + Lightbox */}
       <FacilityShowcase />

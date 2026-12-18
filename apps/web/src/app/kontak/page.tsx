@@ -15,7 +15,7 @@ export default async function KontakPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <p className="text-sm font-semibold text-blue-700">Layanan Informasi</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-slate-900">Kontak Sekolah</h1>
+      <h1 className="mt-2 font-serif text-4xl text-[#0B192C]">Kontak Sekolah</h1>
       <p className="mt-2 text-base text-slate-700">
         Hubungi Tata Usaha untuk informasi akademik, surat menyurat, dan administrasi siswa.
       </p>

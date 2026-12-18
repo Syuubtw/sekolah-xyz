@@ -42,9 +42,9 @@ export default async function BeritaDetailPage({
           <span>· Oleh {post.author.name}</span>
         </div>
 
-        <h1 className="mt-3 text-2xl font-bold text-stone-900 sm:text-3xl">{post.title}</h1>
-        <p className="mt-4 text-base font-medium text-stone-800">{post.excerpt}</p>
-        <div className="mt-6 border-t border-stone-200 pt-6 text-base leading-relaxed text-stone-700 whitespace-pre-line">
+        <h1 className="mt-3 font-serif text-3xl text-[#0B192C] sm:text-4xl">{post.title}</h1>
+        <p className="mt-4 text-base font-medium text-slate-800">{post.excerpt}</p>
+        <div className="mt-6 border-t border-slate-200 pt-6 text-base leading-relaxed text-slate-700 whitespace-pre-line">
           {post.content}
         </div>
       </article>

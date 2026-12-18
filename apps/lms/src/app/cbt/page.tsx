@@ -244,29 +244,29 @@ function CbtContent({ user }: { user: AuthUserDto }) {
     }, 500);
   }
 
-  if (loading) return <p className="text-sm text-stone-700">Memuat modul CBT...</p>;
+  if (loading) return <p className="text-sm text-slate-700">Memuat modul CBT...</p>;
 
   if (runner && activeExamId) {
     const mins = Math.floor(secondsLeft / 60);
     const secs = secondsLeft % 60;
     return (
-      <section className="space-y-6 rounded-lg border border-stone-200 bg-white p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+      <section className="space-y-6 rounded-lg border border-slate-200 bg-white p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
-            <h2 className="text-xl font-bold text-stone-900">{runner.examTitle}</h2>
-            <p className="text-xs text-stone-600">
+            <h2 className="text-xl font-bold text-slate-900">{runner.examTitle}</h2>
+            <p className="text-xs text-slate-600">
               Pindah tab terdeteksi: {runner.violationCount} kali · Jawaban tersimpan otomatis
             </p>
           </div>
-          <div className="rounded-md bg-emerald-50 px-4 py-2 font-mono text-sm font-bold text-emerald-900">
+          <div className="rounded-md bg-blue-50 px-4 py-2 font-mono text-sm font-bold text-blue-900">
             Sisa Waktu: {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
           </div>
         </div>
 
         <ol className="space-y-6">
           {runner.questions.map((q, idx) => (
-            <li key={q.id} className="rounded-md border border-stone-200 p-4">
-              <p className="font-medium text-stone-900">
+            <li key={q.id} className="rounded-md border border-slate-200 p-4">
+              <p className="font-medium text-slate-900">
                 {idx + 1}. {q.prompt}
               </p>
               <div className="mt-3 space-y-2">
@@ -277,8 +277,8 @@ function CbtContent({ user }: { user: AuthUserDto }) {
                       key={opt.id}
                       className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-sm ${
                         checked
-                          ? 'border-emerald-800 bg-emerald-50 font-medium text-emerald-900'
-                          : 'border-stone-200 hover:bg-stone-50'
+                          ? 'border-blue-800 bg-blue-50 font-medium text-blue-900'
+                          : 'border-slate-200 hover:bg-slate-50'
                       }`}
                     >
                       <input
@@ -296,7 +296,7 @@ function CbtContent({ user }: { user: AuthUserDto }) {
           ))}
         </ol>
 
-        <div className="flex justify-end gap-3 border-t border-stone-200 pt-4">
+        <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
           <Button variant="outline" onClick={() => { setRunner(null); setActiveExamId(null); }}>
             Keluar Sementara
           </Button>
@@ -313,7 +313,7 @@ function CbtContent({ user }: { user: AuthUserDto }) {
           role="alert"
           className={`rounded-md border px-4 py-3 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+              ? 'border-blue-300 bg-blue-50 text-blue-900'
               : 'border-red-300 bg-red-50 text-red-900'
           }`}
         >
@@ -323,22 +323,22 @@ function CbtContent({ user }: { user: AuthUserDto }) {
 
       {isTeacher && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <form onSubmit={onCreateExam} className="space-y-3 rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-lg font-semibold text-stone-900">Buat Paket Ujian CBT</h2>
+          <form onSubmit={onCreateExam} className="space-y-3 rounded-lg border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-slate-900">Buat Paket Ujian CBT</h2>
             <input
               type="text"
               required
               placeholder="Judul Ujian (misal: UTS Matematika)"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
             <div className="grid gap-3 sm:grid-cols-2">
               <select
                 aria-label="Mata Pelajaran CBT"
                 value={subjectId}
                 onChange={(e) => setSubjectId(e.target.value)}
-                className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.name}</option>
@@ -350,19 +350,19 @@ function CbtContent({ user }: { user: AuthUserDto }) {
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
                 aria-label="Durasi Menit"
-                className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <Button type="submit">Buat Paket (PENDING)</Button>
           </form>
 
-          <form onSubmit={onAddQuestion} className="space-y-3 rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-lg font-semibold text-stone-900">Tambah Soal Pilihan Ganda</h2>
+          <form onSubmit={onAddQuestion} className="space-y-3 rounded-lg border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-slate-900">Tambah Soal Pilihan Ganda</h2>
             <select
               aria-label="Pilih Paket Ujian"
               value={selectedExamId}
               onChange={(e) => setSelectedExamId(e.target.value)}
-              className="min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             >
               {exams.map((ex) => (
                 <option key={ex.id} value={ex.id}>{ex.title}</option>
@@ -374,37 +374,37 @@ function CbtContent({ user }: { user: AuthUserDto }) {
               placeholder="Pertanyaan soal..."
               value={qPrompt}
               onChange={(e) => setQPrompt(e.target.value)}
-              className="min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
             <div className="grid gap-2 sm:grid-cols-2">
-              <input type="text" required placeholder="Opsi A (Jawaban Benar)" value={optA} onChange={(e) => setOptA(e.target.value)} className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
-              <input type="text" required placeholder="Opsi B" value={optB} onChange={(e) => setOptB(e.target.value)} className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
-              <input type="text" required placeholder="Opsi C" value={optC} onChange={(e) => setOptC(e.target.value)} className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
-              <input type="text" required placeholder="Opsi D" value={optD} onChange={(e) => setOptD(e.target.value)} className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
+              <input type="text" required placeholder="Opsi A (Jawaban Benar)" value={optA} onChange={(e) => setOptA(e.target.value)} className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
+              <input type="text" required placeholder="Opsi B" value={optB} onChange={(e) => setOptB(e.target.value)} className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
+              <input type="text" required placeholder="Opsi C" value={optC} onChange={(e) => setOptC(e.target.value)} className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
+              <input type="text" required placeholder="Opsi D" value={optD} onChange={(e) => setOptD(e.target.value)} className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <Button type="submit">Simpan Soal</Button>
           </form>
         </div>
       )}
 
-      <section className="rounded-lg border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-stone-900">Daftar Paket Ujian CBT</h2>
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Daftar Paket Ujian CBT</h2>
         {exams.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-700">Belum ada ujian CBT tersedia.</p>
+          <p className="mt-3 text-sm text-slate-700">Belum ada ujian CBT tersedia.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-stone-200">
+          <ul className="mt-4 divide-y divide-slate-200">
             {exams.map((ex) => {
               const mySession = ex.sessions?.[0];
               return (
                 <li key={ex.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                   <div>
-                    <p className="font-semibold text-stone-900">{ex.title}</p>
-                    <p className="text-xs text-stone-600">
+                    <p className="font-semibold text-slate-900">{ex.title}</p>
+                    <p className="text-xs text-slate-600">
                       {ex.subject.name} · {ex.durationMinutes} menit · {ex._count.questions} soal · Guru: {ex.teacher.name}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-800">
+                    <span className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800">
                       {ex.statusApproval}
                     </span>
                     {isApprover && ex.statusApproval === ApprovalStatus.PENDING && (
@@ -419,7 +419,7 @@ function CbtContent({ user }: { user: AuthUserDto }) {
                     )}
                     {isStudent && ex.statusApproval === ApprovalStatus.APPROVED && (
                       mySession?.status === 'SUBMITTED' ? (
-                        <span className="rounded bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900">
+                        <span className="rounded bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-900">
                           Nilai: {mySession.score}
                         </span>
                       ) : (
@@ -437,13 +437,13 @@ function CbtContent({ user }: { user: AuthUserDto }) {
       </section>
 
       {monitoringRows && (
-        <section className="rounded-lg border border-stone-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-stone-900">Live Monitoring: {monitoringTitle}</h2>
+        <section className="rounded-lg border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-semibold text-slate-900">Live Monitoring: {monitoringTitle}</h2>
           {monitoringRows.length === 0 ? (
-            <p className="mt-3 text-sm text-stone-700">Belum ada siswa yang memulai sesi ujian ini.</p>
+            <p className="mt-3 text-sm text-slate-700">Belum ada siswa yang memulai sesi ujian ini.</p>
           ) : (
             <table className="mt-4 w-full text-left text-sm">
-              <thead className="border-b border-stone-200 text-xs uppercase text-stone-600">
+              <thead className="border-b border-slate-200 text-xs uppercase text-slate-600">
                 <tr>
                   <th className="py-2 pr-4">Siswa</th>
                   <th className="py-2 pr-4">Status</th>
@@ -451,10 +451,10 @@ function CbtContent({ user }: { user: AuthUserDto }) {
                   <th className="py-2">Nilai</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200">
+              <tbody className="divide-y divide-slate-200">
                 {monitoringRows.map((row) => (
                   <tr key={row.id}>
-                    <td className="py-3 pr-4 font-medium text-stone-900">{row.student.name}</td>
+                    <td className="py-3 pr-4 font-medium text-slate-900">{row.student.name}</td>
                     <td className="py-3 pr-4">{row.status}</td>
                     <td className="py-3 pr-4">{row.violationCount}x</td>
                     <td className="py-3 font-semibold">{row.score ?? '-'}</td>

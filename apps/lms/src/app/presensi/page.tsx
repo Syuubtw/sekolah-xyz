@@ -109,7 +109,7 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
           role="alert"
           className={`rounded-md border px-4 py-3 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+              ? 'border-blue-300 bg-blue-50 text-blue-900'
               : 'border-red-300 bg-red-50 text-red-900'
           }`}
         >
@@ -118,14 +118,14 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
       )}
 
       {isStaff && (
-        <section className="rounded-lg border border-stone-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-stone-900">Buka Sesi QR Dinamis (30 Detik)</h2>
+        <section className="rounded-lg border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-semibold text-slate-900">Buka Sesi QR Dinamis (30 Detik)</h2>
           <div className="mt-4 flex flex-wrap gap-3">
             <select
               aria-label="Pilih Jadwal Mapel"
               value={selectedScheduleId}
               onChange={(e) => setSelectedScheduleId(e.target.value)}
-              className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
             >
               {schedules.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -136,11 +136,11 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
             <Button onClick={() => void onOpenQr()}>Generate Token QR 30 Detik</Button>
           </div>
           {qrToken && (
-            <div className="mt-4 rounded-md border border-emerald-300 bg-emerald-50 p-4">
-              <p className="text-xs font-semibold uppercase text-emerald-900">
+            <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-4">
+              <p className="text-xs font-semibold uppercase text-blue-900">
                 Token QR Aktif (Berlaku s/d {new Date(qrToken.expiresAt).toLocaleTimeString('id-ID')})
               </p>
-              <code className="mt-1 block break-all font-mono text-xs text-stone-900">
+              <code className="mt-1 block break-all font-mono text-xs text-slate-900">
                 {qrToken.token}
               </code>
             </div>
@@ -150,33 +150,33 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
 
       {isStudent && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <form onSubmit={onScanQr} className="space-y-3 rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-lg font-semibold text-stone-900">Presensi QR Mapel</h2>
+          <form onSubmit={onScanQr} className="space-y-3 rounded-lg border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-slate-900">Presensi QR Mapel</h2>
             <input
               type="text"
               required
               placeholder="Tempel token QR dari guru..."
               value={scanInput}
               onChange={(e) => setScanInput(e.target.value)}
-              className="min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
             <Button type="submit">Kirim Presensi QR</Button>
           </form>
 
-          <form onSubmit={onSubmitLeave} className="space-y-3 rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-lg font-semibold text-stone-900">Ajukan Surat Izin / Sakit</h2>
+          <form onSubmit={onSubmitLeave} className="space-y-3 rounded-lg border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-slate-900">Ajukan Surat Izin / Sakit</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <input
                 type="date"
                 required
                 value={leaveDate}
                 onChange={(e) => setLeaveDate(e.target.value)}
-                className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
               <select
                 value={leaveType}
                 onChange={(e) => setLeaveType(e.target.value as AttendanceStatus)}
-                className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
               >
                 <option value={AttendanceStatus.IZIN}>IZIN</option>
                 <option value={AttendanceStatus.SAKIT}>SAKIT</option>
@@ -188,29 +188,29 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
               placeholder="Alasan izin/sakit..."
               value={leaveReason}
               onChange={(e) => setLeaveReason(e.target.value)}
-              className="min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
             <Button type="submit">Kirim Pengajuan</Button>
           </form>
         </div>
       )}
 
-      <section className="rounded-lg border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-stone-900">Daftar Pengajuan Izin / Sakit</h2>
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Daftar Pengajuan Izin / Sakit</h2>
         {leaves.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-700">Belum ada pengajuan izin.</p>
+          <p className="mt-3 text-sm text-slate-700">Belum ada pengajuan izin.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-stone-200">
+          <ul className="mt-4 divide-y divide-slate-200">
             {leaves.map((lv) => (
               <li key={lv.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
-                  <p className="font-medium text-stone-900">
+                  <p className="font-medium text-slate-900">
                     {lv.student.name} · {lv.statusType} ({new Date(lv.date).toLocaleDateString('id-ID')})
                   </p>
-                  <p className="text-sm text-stone-700">{lv.reason}</p>
+                  <p className="text-sm text-slate-700">{lv.reason}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-800">
+                  <span className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800">
                     {lv.statusApproval}
                   </span>
                   {isApprover && lv.statusApproval === ApprovalStatus.PENDING && (
@@ -234,22 +234,22 @@ function PresensiContent({ user }: { user: AuthUserDto }) {
         )}
       </section>
 
-      <section className="rounded-lg border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-stone-900">Riwayat Presensi Terbaru</h2>
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Riwayat Presensi Terbaru</h2>
         {attendances.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-700">Belum ada catatan presensi.</p>
+          <p className="mt-3 text-sm text-slate-700">Belum ada catatan presensi.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-stone-200">
+          <ul className="mt-4 divide-y divide-slate-200">
             {attendances.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                 <div>
-                  <span className="font-medium text-stone-900">{a.student.name}</span>
-                  <span className="text-stone-600">
+                  <span className="font-medium text-slate-900">{a.student.name}</span>
+                  <span className="text-slate-600">
                     {' '}· {a.schedule ? a.schedule.subject.name : 'Presensi Harian'} ·{' '}
                     {new Date(a.date).toLocaleDateString('id-ID')}
                   </span>
                 </div>
-                <span className="rounded bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-900">
+                <span className="rounded bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-900">
                   {a.status}
                 </span>
               </li>

@@ -63,7 +63,7 @@ export default function PpdbPublicPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <p className="text-sm font-semibold text-blue-700">Penerimaan Peserta Didik Baru</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-slate-900">Formulir Pendaftaran PPDB</h1>
+      <h1 className="mt-2 font-serif text-4xl text-[#0B192C]">Formulir Pendaftaran PPDB</h1>
       <p className="mt-2 text-base text-slate-700">
         Lengkapi data calon siswa dengan benar. Calon siswa yang berstatus DITERIMA akan otomatis dibuatkan akun LMS.
       </p>
@@ -74,7 +74,7 @@ export default function PpdbPublicPage() {
             role="alert"
             className={`rounded-md border px-4 py-3 text-sm ${
               status.type === 'ok'
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                ? 'border-blue-300 bg-blue-50 text-blue-900'
                 : 'border-red-300 bg-red-50 text-red-900'
             }`}
           >
@@ -84,32 +84,32 @@ export default function PpdbPublicPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="ppdb-name" className="block text-sm font-medium text-stone-900">Nama Lengkap</label>
-            <input id="ppdb-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-name" className="block text-sm font-medium text-slate-900">Nama Lengkap</label>
+            <input id="ppdb-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div>
-            <label htmlFor="ppdb-nisn" className="block text-sm font-medium text-stone-900">NISN</label>
-            <input id="ppdb-nisn" required value={nisn} onChange={(e) => setNisn(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-nisn" className="block text-sm font-medium text-slate-900">NISN</label>
+            <input id="ppdb-nisn" required value={nisn} onChange={(e) => setNisn(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div>
-            <label htmlFor="ppdb-email" className="block text-sm font-medium text-stone-900">Email Aktif</label>
-            <input id="ppdb-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-email" className="block text-sm font-medium text-slate-900">Email Aktif</label>
+            <input id="ppdb-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div>
-            <label htmlFor="ppdb-phone" className="block text-sm font-medium text-stone-900">Nomor HP Siswa</label>
-            <input id="ppdb-phone" required value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-phone" className="block text-sm font-medium text-slate-900">Nomor HP Siswa</label>
+            <input id="ppdb-phone" required value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="ppdb-school" className="block text-sm font-medium text-stone-900">Asal Sekolah (SMP/MTs)</label>
-            <input id="ppdb-school" required value={previousSchool} onChange={(e) => setPreviousSchool(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-school" className="block text-sm font-medium text-slate-900">Asal Sekolah (SMP/MTs)</label>
+            <input id="ppdb-school" required value={previousSchool} onChange={(e) => setPreviousSchool(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div>
-            <label htmlFor="ppdb-parent" className="block text-sm font-medium text-stone-900">Nama Orang Tua / Wali</label>
-            <input id="ppdb-parent" required value={parentName} onChange={(e) => setParentName(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-parent" className="block text-sm font-medium text-slate-900">Nama Orang Tua / Wali</label>
+            <input id="ppdb-parent" required value={parentName} onChange={(e) => setParentName(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
           <div>
-            <label htmlFor="ppdb-parent-phone" className="block text-sm font-medium text-stone-900">Nomor HP Orang Tua</label>
-            <input id="ppdb-parent-phone" required value={parentPhone} onChange={(e) => setParentPhone(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <label htmlFor="ppdb-parent-phone" className="block text-sm font-medium text-slate-900">Nomor HP Orang Tua</label>
+            <input id="ppdb-parent-phone" required value={parentPhone} onChange={(e) => setParentPhone(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700" />
           </div>
         </div>
 

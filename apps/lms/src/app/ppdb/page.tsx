@@ -45,29 +45,29 @@ function PpdbAdminContent() {
   return (
     <div className="space-y-6">
       {feedback && (
-        <div role="status" className="rounded-md border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <div role="status" className="rounded-md border border-blue-300 bg-blue-50 px-4 py-3 text-sm text-blue-900">
           {feedback}
         </div>
       )}
 
-      <section className="rounded-lg border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-stone-900">Verifikasi Pendaftar PPDB</h2>
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Verifikasi Pendaftar PPDB</h2>
         {items.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-700">Belum ada pendaftar PPDB.</p>
+          <p className="mt-3 text-sm text-slate-700">Belum ada pendaftar PPDB.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-stone-200">
+          <ul className="mt-4 divide-y divide-slate-200">
             {items.map((item) => (
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
-                  <p className="font-semibold text-stone-900">
+                  <p className="font-semibold text-slate-900">
                     {item.fullName} (NISN: {item.nisn})
                   </p>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-slate-600">
                     {item.email} · Asal: {item.previousSchool}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-800">
+                  <span className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800">
                     {item.status}
                   </span>
                   {item.status !== 'ACCEPTED' && item.status !== 'REJECTED' && (

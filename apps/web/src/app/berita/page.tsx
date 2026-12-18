@@ -19,7 +19,7 @@ export default async function BeritaPage({
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <p className="text-sm font-semibold text-blue-700">Informasi Sekolah</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-slate-900">Berita &amp; Pengumuman</h1>
+      <h1 className="mt-2 font-serif text-4xl text-[#0B192C]">Berita &amp; Pengumuman</h1>
       <p className="mt-2 text-base text-slate-700">
         Arsip publikasi resmi sekolah yang diperbarui dari portal admin.
       </p>

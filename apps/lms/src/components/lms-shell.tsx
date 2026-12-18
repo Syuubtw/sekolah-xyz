@@ -101,8 +101,8 @@ export function LmsShell({
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-blue-950 text-white shadow-sm">
+    <div className="min-h-screen bg-[#F4F7FB]">
+      <header className="bg-[#0B192C] text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link
             href="/"
@@ -200,9 +200,9 @@ export function LmsShell({
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 border-b border-slate-200 pb-4">
-          <h1 className="text-2xl font-extrabold text-slate-900">{title}</h1>
+          <h1 className="font-serif text-3xl tracking-tight text-[#0B192C] sm:text-4xl">{title}</h1>
           <p className="mt-1 text-sm text-slate-700">
-            Masuk sebagai <span className="font-semibold text-slate-900">{user.name}</span> ({user.email})
+            Masuk sebagai <span className="font-semibold text-[#0B192C]">{user.name}</span> ({user.email})
           </p>
         </div>
         {children(user)}

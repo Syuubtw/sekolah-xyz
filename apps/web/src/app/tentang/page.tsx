@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LeadershipStructure } from '../../components/leadership-structure';
 import { getSchoolProfile } from '../../lib/public-api';
 
 export const revalidate = 60;
@@ -17,7 +18,7 @@ export default async function TentangPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <p className="text-sm font-semibold text-blue-700">Profil Institusi</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+      <h1 className="mt-2 font-serif text-4xl text-[#0B192C] sm:text-5xl">
         Tentang {profile?.name ?? 'SMA Negeri XYZ'}
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-700">
@@ -100,6 +101,8 @@ export default async function TentangPage() {
               </Link>
             </div>
           </section>
+
+          <LeadershipStructure />
         </div>
       )}
     </main>

@@ -19,7 +19,7 @@ export default async function GuruPage({
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <p className="text-sm font-semibold text-blue-700">Tenaga Pendidik</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-slate-900">Direktori Guru</h1>
+      <h1 className="mt-2 font-serif text-4xl text-[#0B192C]">Direktori Guru</h1>
       <p className="mt-2 text-base text-slate-700">
         Data pengajar berikut disinkronkan langsung dari basis data akademik sekolah.
       </p>

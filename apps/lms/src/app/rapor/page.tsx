@@ -95,14 +95,14 @@ function RaporContent({ user }: { user: AuthUserDto }) {
   return (
     <div className="space-y-8">
       {feedback && (
-        <div role="status" className="rounded-md border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <div role="status" className="rounded-md border border-blue-300 bg-blue-50 px-4 py-3 text-sm text-blue-900">
           {feedback}
         </div>
       )}
 
       {isTeacher && (
-        <form onSubmit={onSaveGrade} className="space-y-4 rounded-lg border border-stone-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-stone-900">Input &amp; Kalkulasi Nilai Siswa</h2>
+        <form onSubmit={onSaveGrade} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-semibold text-slate-900">Input &amp; Kalkulasi Nilai Siswa</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <select
               aria-label="Pilih Siswa"
@@ -111,7 +111,7 @@ function RaporContent({ user }: { user: AuthUserDto }) {
                 setSelectedStudentId(e.target.value);
                 void loadReport(e.target.value);
               }}
-              className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
             >
               {students.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -121,30 +121,30 @@ function RaporContent({ user }: { user: AuthUserDto }) {
               aria-label="Mata Pelajaran"
               value={subjectId}
               onChange={(e) => setSubjectId(e.target.value)}
-              className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm"
             >
               {subjects.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
               ))}
             </select>
-            <input type="number" min={0} max={100} value={taskScore} onChange={(e) => setTaskScore(Number(e.target.value))} aria-label="Nilai Tugas" placeholder="Tugas" className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
-            <input type="number" min={0} max={100} value={examScore} onChange={(e) => setExamScore(Number(e.target.value))} aria-label="Nilai Ujian" placeholder="Ujian" className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
-            <input type="number" min={0} max={100} value={attendanceScore} onChange={(e) => setAttendanceScore(Number(e.target.value))} aria-label="Nilai Presensi" placeholder="Presensi" className="min-h-[44px] rounded-md border border-stone-300 px-3 py-2 text-sm" />
+            <input type="number" min={0} max={100} value={taskScore} onChange={(e) => setTaskScore(Number(e.target.value))} aria-label="Nilai Tugas" placeholder="Tugas" className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
+            <input type="number" min={0} max={100} value={examScore} onChange={(e) => setExamScore(Number(e.target.value))} aria-label="Nilai Ujian" placeholder="Ujian" className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
+            <input type="number" min={0} max={100} value={attendanceScore} onChange={(e) => setAttendanceScore(Number(e.target.value))} aria-label="Nilai Presensi" placeholder="Presensi" className="min-h-[44px] rounded-md border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <Button type="submit">Hitung &amp; Simpan Nilai</Button>
         </form>
       )}
 
       {report && (
-        <section className="rounded-lg border border-stone-200 bg-white p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+        <section className="rounded-lg border border-slate-200 bg-white p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-              <h2 className="text-xl font-bold text-stone-900">Rapor Hasil Belajar</h2>
-              <p className="text-sm text-stone-700">
+              <h2 className="text-xl font-bold text-slate-900">Rapor Hasil Belajar</h2>
+              <p className="text-sm text-slate-700">
                 {report.student.name} ({report.student.nisnNip ?? '-'}) · Kelas {report.className} ·{' '}
                 {report.academicYear}
               </p>
-              <p className="text-xs text-stone-600">Wali Kelas: {report.homeroomTeacher}</p>
+              <p className="text-xs text-slate-600">Wali Kelas: {report.homeroomTeacher}</p>
             </div>
             <Button variant="outline" onClick={() => window.print()}>
               Cetak / Simpan Rapor PDF
@@ -152,11 +152,11 @@ function RaporContent({ user }: { user: AuthUserDto }) {
           </div>
 
           {report.grades.length === 0 ? (
-            <p className="mt-4 text-sm text-stone-700">Belum ada nilai yang diinput untuk semester ini.</p>
+            <p className="mt-4 text-sm text-slate-700">Belum ada nilai yang diinput untuk semester ini.</p>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-stone-200 text-xs uppercase text-stone-600">
+                <thead className="border-b border-slate-200 text-xs uppercase text-slate-600">
                   <tr>
                     <th className="py-2 pr-4">Mata Pelajaran</th>
                     <th className="py-2 pr-4">Tugas</th>
@@ -166,16 +166,16 @@ function RaporContent({ user }: { user: AuthUserDto }) {
                     <th className="py-2">Predikat</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200">
+                <tbody className="divide-y divide-slate-200">
                   {report.grades.map((g) => (
                     <tr key={g.id}>
-                      <td className="py-3 pr-4 font-medium text-stone-900">
+                      <td className="py-3 pr-4 font-medium text-slate-900">
                         {g.subject.name} ({g.subject.code})
                       </td>
                       <td className="py-3 pr-4">{g.taskScore}</td>
                       <td className="py-3 pr-4">{g.examScore}</td>
                       <td className="py-3 pr-4">{g.attendanceScore}</td>
-                      <td className="py-3 pr-4 font-bold text-emerald-900">{g.finalScore}</td>
+                      <td className="py-3 pr-4 font-bold text-blue-900">{g.finalScore}</td>
                       <td className="py-3 font-bold">{g.gradeLetter}</td>
                     </tr>
                   ))}

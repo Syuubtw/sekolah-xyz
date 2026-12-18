@@ -125,7 +125,7 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
     }
   }
 
-  if (loading) return <p className="text-sm text-stone-700">Memuat buku kas kelas...</p>;
+  if (loading) return <p className="text-sm text-slate-700">Memuat buku kas kelas...</p>;
 
   return (
     <div className="space-y-8">
@@ -134,7 +134,7 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
           role="alert"
           className={`rounded-md border px-4 py-3 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+              ? 'border-blue-300 bg-blue-50 text-blue-900'
               : 'border-red-300 bg-red-50 text-red-900'
           }`}
         >
@@ -143,14 +143,14 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
       )}
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-stone-200 bg-white p-6">
-          <p className="text-xs font-medium uppercase text-stone-600">Saldo Kas Kelas Aktif</p>
-          <p className="mt-1 text-3xl font-bold text-emerald-900">
+        <div className="rounded-lg border border-slate-200 bg-white p-6">
+          <p className="text-xs font-medium uppercase text-slate-600">Saldo Kas Kelas Aktif</p>
+          <p className="mt-1 text-3xl font-bold text-blue-900">
             {formatRupiah(summary.balance)}
           </p>
         </div>
-        <div className="rounded-lg border border-stone-200 bg-white p-6">
-          <p className="text-xs font-medium uppercase text-stone-600">
+        <div className="rounded-lg border border-slate-200 bg-white p-6">
+          <p className="text-xs font-medium uppercase text-slate-600">
             Pengeluaran Menunggu Persetujuan
           </p>
           <p className="mt-1 text-3xl font-bold text-amber-800">
@@ -162,17 +162,17 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
       {canRecord && (
         <form
           onSubmit={onCreateLedger}
-          className="space-y-4 rounded-lg border border-stone-200 bg-white p-6"
+          className="space-y-4 rounded-lg border border-slate-200 bg-white p-6"
         >
           <div>
-            <h2 className="text-lg font-semibold text-stone-900">Catat Transaksi Kas Kelas</h2>
-            <p className="mt-1 text-xs text-stone-600">
+            <h2 className="text-lg font-semibold text-slate-900">Catat Transaksi Kas Kelas</h2>
+            <p className="mt-1 text-xs text-slate-600">
               Pengeluaran di atas Rp 100.000 otomatis berstatus PENDING sampai disetujui Wali Kelas.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <label htmlFor="kas-class" className="block text-xs font-medium text-stone-700">
+              <label htmlFor="kas-class" className="block text-xs font-medium text-slate-700">
                 Kelas
               </label>
               <select
@@ -182,7 +182,7 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
                   setSelectedClassId(e.target.value);
                   void loadLedgers(e.target.value);
                 }}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               >
                 {classes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -192,21 +192,21 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
               </select>
             </div>
             <div>
-              <label htmlFor="kas-type" className="block text-xs font-medium text-stone-700">
+              <label htmlFor="kas-type" className="block text-xs font-medium text-slate-700">
                 Jenis Transaksi
               </label>
               <select
                 id="kas-type"
                 value={transactionType}
                 onChange={(e) => setTransactionType(e.target.value as TransactionType)}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               >
                 <option value={TransactionType.INCOME}>Pemasukan (Iuran)</option>
                 <option value={TransactionType.EXPENSE}>Pengeluaran</option>
               </select>
             </div>
             <div>
-              <label htmlFor="kas-amount" className="block text-xs font-medium text-stone-700">
+              <label htmlFor="kas-amount" className="block text-xs font-medium text-slate-700">
                 Nominal (Rp)
               </label>
               <input
@@ -217,11 +217,11 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
                 placeholder="150000"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="kas-receipt" className="block text-xs font-medium text-stone-700">
+              <label htmlFor="kas-receipt" className="block text-xs font-medium text-slate-700">
                 URL Foto Nota (Opsional)
               </label>
               <input
@@ -230,12 +230,12 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
                 placeholder="https://..."
                 value={receiptUrl}
                 onChange={(e) => setReceiptUrl(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
           </div>
           <div>
-            <label htmlFor="kas-desc" className="block text-xs font-medium text-stone-700">
+            <label htmlFor="kas-desc" className="block text-xs font-medium text-slate-700">
               Keterangan
             </label>
             <input
@@ -245,23 +245,23 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
               placeholder="Contoh: Iuran kas minggu ke-1 / Beli spidol & penghapus"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <Button type="submit">Simpan Transaksi</Button>
         </form>
       )}
 
-      <section className="rounded-lg border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-stone-900">
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">
           Mutasi Kas Kelas {canRecord ? '' : '(Read-Only)'}
         </h2>
         {summary.items.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-700">Belum ada transaksi kas kelas.</p>
+          <p className="mt-3 text-sm text-slate-700">Belum ada transaksi kas kelas.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-stone-200 text-xs uppercase text-stone-600">
+              <thead className="border-b border-slate-200 text-xs uppercase text-slate-600">
                 <tr>
                   <th className="py-2 pr-4">Keterangan</th>
                   <th className="py-2 pr-4">Jenis</th>
@@ -270,12 +270,12 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
                   <th className="py-2">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200">
+              <tbody className="divide-y divide-slate-200">
                 {summary.items.map((item) => (
                   <tr key={item.id} className={item.isVoided ? 'opacity-60' : ''}>
                     <td className="py-3 pr-4">
-                      <p className="font-medium text-stone-900">{item.description}</p>
-                      <p className="text-xs text-stone-600">
+                      <p className="font-medium text-slate-900">{item.description}</p>
+                      <p className="text-xs text-slate-600">
                         Dicatat oleh {item.createdBy.name} ·{' '}
                         {new Date(item.createdAt).toLocaleDateString('id-ID')}
                       </p>
@@ -283,16 +283,16 @@ function KasKelasContent({ user }: { user: AuthUserDto }) {
                     <td className="py-3 pr-4 font-medium">
                       {item.transactionType === TransactionType.INCOME ? 'Masuk' : 'Keluar'}
                     </td>
-                    <td className="py-3 pr-4 font-semibold text-stone-900">
+                    <td className="py-3 pr-4 font-semibold text-slate-900">
                       {formatRupiah(item.amount)}
                     </td>
                     <td className="py-3 pr-4">
                       <span
                         className={`rounded px-2 py-0.5 text-xs font-semibold ${
                           item.isVoided
-                            ? 'bg-stone-200 text-stone-700'
+                            ? 'bg-slate-200 text-slate-700'
                             : item.statusApproval === ApprovalStatus.APPROVED
-                              ? 'bg-emerald-50 text-emerald-900'
+                              ? 'bg-blue-50 text-blue-900'
                               : item.statusApproval === ApprovalStatus.PENDING
                                 ? 'bg-amber-50 text-amber-900'
                                 : 'bg-red-50 text-red-900'
