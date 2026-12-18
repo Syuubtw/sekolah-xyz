@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="id" className={plusJakarta.className}>
       <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
-        <SiteHeader schoolName={schoolName} />
+        <SiteHeader schoolName={schoolName} phone={phone} email={email} />
         <div className="flex-1">{children}</div>
         <SiteFooter schoolName={schoolName} address={address} phone={phone} email={email} />
       </body>

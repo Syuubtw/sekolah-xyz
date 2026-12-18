@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getSchoolProfile } from '../../lib/public-api';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Tentang Sekolah | SMA Negeri XYZ',
-  description: 'Profil, visi, misi, akreditasi, dan informasi tahun ajaran aktif SMA Negeri XYZ.',
+  title: 'Tentang Kami | SMA Negeri XYZ',
+  description: 'Profil lengkap, visi, misi, akreditasi, program peminatan, dan tata kelola digital SMA Negeri XYZ.',
 };
 
 export default async function TentangPage() {
@@ -19,6 +20,9 @@ export default async function TentangPage() {
       <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
         Tentang {profile?.name ?? 'SMA Negeri XYZ'}
       </h1>
+      <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-700">
+        {profile?.name ?? 'SMA Negeri XYZ'} berkomitmen menyelenggarakan pendidikan menengah atas yang bermutu dengan memadukan pembinaan karakter, penguasaan ilmu pengetahuan, serta keterbukaan informasi akademik bagi seluruh warga sekolah.
+      </p>
 
       {!profile ? (
         <p className="mt-6 text-sm text-slate-700">Data profil sekolah belum tersedia.</p>
@@ -34,7 +38,7 @@ export default async function TentangPage() {
             />
           </div>
 
-          <dl className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-3">
+          <dl className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-4">
             <div>
               <dt className="text-xs font-semibold uppercase text-slate-600">NPSN</dt>
               <dd className="mt-1 text-lg font-bold text-slate-900">{profile.npsn}</dd>
@@ -49,19 +53,53 @@ export default async function TentangPage() {
                 {stats?.activeAcademicYear ?? '-'}
               </dd>
             </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase text-slate-600">Guru &amp; Siswa</dt>
+              <dd className="mt-1 text-lg font-bold text-slate-900">
+                {stats?.totalTeachers ?? 0} Guru · {stats?.totalStudents ?? 0} Siswa
+              </dd>
+            </div>
           </dl>
 
           <div className="grid gap-6 md:grid-cols-2">
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-slate-900">Visi</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-slate-900">Visi Sekolah</h2>
               <p className="mt-3 text-base leading-relaxed text-slate-700">{profile.vision}</p>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-slate-900">Misi</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-slate-900">Misi Sekolah</h2>
               <p className="mt-3 text-base leading-relaxed text-slate-700">{profile.mission}</p>
             </section>
           </div>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">
+              Pendekatan Pembelajaran &amp; Tata Kelola Digital
+            </h2>
+            <div className="mt-4 grid gap-6 text-sm leading-relaxed text-slate-700 md:grid-cols-2">
+              <p>
+                Setiap mata pelajaran diampu oleh tenaga pendidik sesuai bidang keahliannya dengan dukungan ruang kelas yang kondusif, laboratorium sains, laboratorium komputer untuk ujian CBT, perpustakaan digital, serta gelanggang olahraga sekolah.
+              </p>
+              <p>
+                Seluruh catatan presensi harian dan mata pelajaran, tugas belajar, nilai rapor, hingga pengelolaan kas kelas dan pembayaran SPP tercatat rapi dalam satu ekosistem LMS sehingga mudah diawasi oleh Wali Kelas, Guru BK, Kepala Sekolah, dan Orang Tua.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/guru"
+                className="inline-flex min-h-[44px] items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+              >
+                Lihat Direktori Guru
+              </Link>
+              <Link
+                href="/ppdb"
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+              >
+                Daftar PPDB Online
+              </Link>
+            </div>
+          </section>
         </div>
       )}
     </main>
