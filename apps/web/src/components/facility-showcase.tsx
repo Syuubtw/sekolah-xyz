@@ -175,40 +175,42 @@ export function FacilityShowcase() {
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-white shadow-2xl"
+            className="w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sky-300">
+                <p className="text-xs font-bold uppercase tracking-wide text-blue-700">
                   {activeItem.category}
                 </p>
-                <h3 className="text-lg font-bold text-white">{activeItem.title}</h3>
+                <h3 className="text-lg font-bold text-slate-900">{activeItem.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Tutup galeri"
-                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
               >
                 Tutup (Esc)
               </button>
             </div>
 
-            <img
-              src={activeItem.image}
-              alt={activeItem.alt}
-              width={1280}
-              height={720}
-              className="aspect-video w-full bg-black object-cover"
-            />
+            <div className="bg-[#F4F7FB] p-3">
+              <img
+                src={activeItem.image}
+                alt={activeItem.alt}
+                width={1280}
+                height={720}
+                className="aspect-video w-full rounded-2xl object-cover"
+              />
+            </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-              <p className="max-w-xl text-sm text-slate-300">{activeItem.subtitle}</p>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-4">
+              <p className="max-w-xl text-sm text-slate-700">{activeItem.subtitle}</p>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -217,7 +219,7 @@ export function FacilityShowcase() {
                       prev === null ? 0 : (prev - 1 + visibleItems.length) % visibleItems.length,
                     )
                   }
-                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50"
                 >
                   Sebelumnya
                 </button>
@@ -228,7 +230,7 @@ export function FacilityShowcase() {
                       prev === null ? 0 : (prev + 1) % visibleItems.length,
                     )
                   }
-                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-600"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
                 >
                   Berikutnya
                 </button>

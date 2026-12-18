@@ -49,7 +49,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-screen lg:grid-cols-12">
       {/* Left Brand Panel */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 p-10 text-white lg:col-span-5 lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-blue-700 p-10 text-white lg:col-span-5 lg:flex">
         <div>
           <div className="flex items-center gap-3">
             <img
@@ -57,11 +57,11 @@ export default function LoginPage() {
               alt="Logo SMA Negeri XYZ"
               width={44}
               height={44}
-              className="h-11 w-11 shrink-0"
+              className="h-11 w-11 shrink-0 rounded-xl bg-white p-1"
             />
             <div>
               <p className="text-base font-bold">SMA Negeri XYZ</p>
-              <p className="text-xs text-blue-200">Learning Management &amp; Finance Portal</p>
+              <p className="text-xs text-blue-100">Portal Akademik &amp; Keuangan Sekolah</p>
             </div>
           </div>
 
@@ -73,7 +73,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-700/60 bg-blue-950/60 p-2 shadow-xl">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-500 bg-blue-800 p-2 shadow-xl">
           <img
             src="/images/hero-campus.jpg"
             alt="Gedung sekolah SMA Negeri XYZ"

@@ -74,9 +74,9 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-5 font-serif text-5xl leading-[1.06] tracking-tight text-[#0B192C] sm:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl">
               Pendidikan Berintegritas untuk{' '}
-              <span className="italic text-blue-700">Generasi Masa Depan.</span>
+              <span className="text-blue-700">Generasi Masa Depan.</span>
             </h1>
 
             <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg">
@@ -115,14 +115,14 @@ export default async function HomePage() {
               />
             </div>
 
-            <div className="rounded-2xl bg-[#0B192C] p-5 text-white sm:col-span-7">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-sky-300">
+            <div className="rounded-2xl bg-blue-700 p-5 text-white shadow-sm sm:col-span-7">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-blue-100">
                 Tahun Ajaran Aktif
               </p>
               <p className="mt-1.5 text-xl font-extrabold">
                 {stats?.activeAcademicYear ?? '2025/2026 (GANJIL)'}
               </p>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-blue-100">
                 {profile?.address ?? 'Jl. Pendidikan No. 45, Jakarta Selatan'}
               </p>
             </div>
@@ -272,37 +272,37 @@ export default async function HomePage() {
 
       {/* Section E: Sambutan Kepala Sekolah */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="sambutan-heading">
-        <div className="grid items-center gap-10 rounded-3xl bg-[#0B192C] p-6 text-white sm:p-10 lg:grid-cols-12">
+        <div className="grid items-center gap-10 rounded-3xl border border-blue-100 bg-white p-6 text-slate-900 shadow-sm sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-700">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7FB] p-1.5">
               <img
                 src="/images/library-hall.jpg"
                 alt="Perpustakaan digital SMA Negeri XYZ"
                 width={1280}
                 height={720}
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full rounded-xl object-cover"
               />
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-widest text-sky-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">
               Sambutan Kepala Sekolah
             </p>
-            <h2 id="sambutan-heading" className="mt-2 font-serif text-3xl leading-tight text-white">
-              “Transparansi informasi dan disiplin belajar adalah fondasi kepercayaan antara sekolah dan orang tua.”
+            <h2 id="sambutan-heading" className="mt-2 text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+              Transparansi informasi dan disiplin belajar adalah fondasi kepercayaan antara sekolah dan orang tua.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-4 border-l-4 border-blue-700 pl-4 text-sm leading-relaxed text-slate-700 sm:text-base">
               Selamat datang di portal resmi {profile?.name ?? 'SMA Negeri XYZ'}. Melalui sistem terpadu ini, calon siswa, peserta didik, guru, dan orang tua dapat mengakses informasi profil sekolah, materi belajar, presensi, rapor, hingga administrasi secara akurat dari satu sumber.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
               <div>
-                <p className="text-base font-bold text-white">Dr. Suryadi, M.Pd.</p>
-                <p className="text-xs text-slate-300">Kepala Sekolah · {profile?.name ?? 'SMA Negeri XYZ'}</p>
+                <p className="text-base font-bold text-slate-900">Dr. Suryadi, M.Pd.</p>
+                <p className="text-xs text-slate-600">Kepala Sekolah · {profile?.name ?? 'SMA Negeri XYZ'}</p>
               </div>
               <Link
                 href="/tentang"
-                className="inline-flex min-h-[42px] items-center rounded-full bg-white px-5 py-2 text-xs font-bold text-[#0B192C] hover:bg-blue-50"
+                className="inline-flex min-h-[42px] items-center rounded-full bg-blue-700 px-5 py-2 text-xs font-bold text-white hover:bg-blue-800"
               >
                 Baca Visi &amp; Misi Lengkap
               </Link>

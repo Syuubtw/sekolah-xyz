@@ -102,11 +102,11 @@ export function LmsShell({
 
   return (
     <div className="min-h-screen bg-[#F4F7FB]">
-      <header className="bg-[#0B192C] text-white shadow-sm">
+      <header className="border-b border-slate-200 bg-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link
             href="/"
-            className="flex min-h-[44px] items-center gap-2.5 text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            className="flex min-h-[44px] items-center gap-2.5 text-base font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
           >
             <img
               src="/images/logo-sekolah.svg"
@@ -115,13 +115,13 @@ export function LmsShell({
               height={34}
               className="h-8 w-8 shrink-0"
             />
-            <span>LMS SMA Negeri XYZ</span>
+            <span>Portal SMA Negeri XYZ</span>
           </Link>
 
           <div className="hidden items-center gap-3 md:flex">
             <a
               href={WEB_URL}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-blue-700 bg-blue-900 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-blue-800"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
             >
               Website Profil
             </a>
@@ -135,7 +135,7 @@ export function LmsShell({
             aria-expanded={menuOpen}
             aria-controls="lms-mobile-nav"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-blue-700 bg-blue-900 px-3 text-sm font-medium text-white md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 md:hidden"
           >
             {menuOpen ? 'Tutup' : 'Menu'}
           </button>

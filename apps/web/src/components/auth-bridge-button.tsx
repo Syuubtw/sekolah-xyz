@@ -37,23 +37,14 @@ export function AuthBridgeButton() {
     };
   }, []);
 
-  if (checked && user) {
-    return (
-      <a
-        href={LMS_URL}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
-      >
-        Ke Dashboard ({user.name.split(' ')[0]})
-      </a>
-    );
-  }
+  const targetHref = checked && user ? LMS_URL : `${LMS_URL}/login`;
 
   return (
     <a
-      href={`${LMS_URL}/login`}
+      href={targetHref}
       className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
     >
-      Login LMS
+      Login
     </a>
   );
 }
