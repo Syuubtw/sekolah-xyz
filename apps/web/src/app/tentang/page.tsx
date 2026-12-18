@@ -14,42 +14,54 @@ export default async function TentangPage() {
   const stats = data?.stats;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <p className="text-sm font-semibold text-emerald-800">Profil Institusi</p>
-      <h1 className="mt-2 text-3xl font-bold text-stone-900">
+    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <p className="text-sm font-semibold text-blue-700">Profil Institusi</p>
+      <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
         Tentang {profile?.name ?? 'SMA Negeri XYZ'}
       </h1>
 
       {!profile ? (
-        <p className="mt-6 text-sm text-stone-700">Data profil sekolah belum tersedia.</p>
+        <p className="mt-6 text-sm text-slate-700">Data profil sekolah belum tersedia.</p>
       ) : (
         <div className="mt-8 space-y-8">
-          <dl className="grid gap-4 rounded-lg border border-stone-200 bg-white p-6 sm:grid-cols-3">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+            <img
+              src="/images/hero-campus.jpg"
+              alt="Lingkungan SMA Negeri XYZ"
+              width={1280}
+              height={720}
+              className="aspect-[21/9] w-full rounded-xl object-cover"
+            />
+          </div>
+
+          <dl className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-3">
             <div>
-              <dt className="text-xs font-medium uppercase text-stone-600">NPSN</dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">{profile.npsn}</dd>
+              <dt className="text-xs font-semibold uppercase text-slate-600">NPSN</dt>
+              <dd className="mt-1 text-lg font-bold text-slate-900">{profile.npsn}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-stone-600">Akreditasi</dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">{profile.accreditation}</dd>
+              <dt className="text-xs font-semibold uppercase text-slate-600">Akreditasi</dt>
+              <dd className="mt-1 text-lg font-bold text-slate-900">{profile.accreditation}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-stone-600">Tahun Ajaran Aktif</dt>
-              <dd className="mt-1 text-base font-semibold text-emerald-900">
+              <dt className="text-xs font-semibold uppercase text-slate-600">Tahun Ajaran Aktif</dt>
+              <dd className="mt-1 text-lg font-bold text-blue-800">
                 {stats?.activeAcademicYear ?? '-'}
               </dd>
             </div>
           </dl>
 
-          <section className="rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-stone-900">Visi</h2>
-            <p className="mt-2 text-base leading-relaxed text-stone-700">{profile.vision}</p>
-          </section>
+          <div className="grid gap-6 md:grid-cols-2">
+            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-slate-900">Visi</h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-700">{profile.vision}</p>
+            </section>
 
-          <section className="rounded-lg border border-stone-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-stone-900">Misi</h2>
-            <p className="mt-2 text-base leading-relaxed text-stone-700">{profile.mission}</p>
-          </section>
+            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-slate-900">Misi</h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-700">{profile.mission}</p>
+            </section>
+          </div>
         </div>
       )}
     </main>

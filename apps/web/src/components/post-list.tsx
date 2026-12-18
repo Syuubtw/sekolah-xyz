@@ -33,10 +33,10 @@ export function PostList({ posts }: { posts: PublicPostSummary[] }) {
               role="tab"
               aria-selected={active}
               onClick={() => setSelected(cat.value)}
-              className={`min-h-[44px] cursor-pointer rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 ${
+              className={`min-h-[44px] cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
                 active
-                  ? 'border-emerald-800 bg-emerald-800 text-white'
-                  : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
+                  ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
+                  : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
               }`}
             >
               {cat.label}
@@ -46,15 +46,15 @@ export function PostList({ posts }: { posts: PublicPostSummary[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-stone-200 bg-white p-6 text-sm text-stone-700">
+        <p className="mt-8 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-700">
           Belum ada publikasi pada kategori ini.
         </p>
       ) : (
-        <ul className="mt-8 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white px-6">
+        <ul className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-6 shadow-sm">
           {filtered.map((post) => (
             <li key={post.id} className="py-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
-                <span className="rounded bg-stone-200 px-2 py-0.5 font-semibold text-stone-900">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span className="rounded-md bg-blue-100 px-2.5 py-0.5 font-semibold text-blue-900">
                   {post.category}
                 </span>
                 {post.publishedAt && (
@@ -68,15 +68,15 @@ export function PostList({ posts }: { posts: PublicPostSummary[] }) {
                 )}
                 <span>· Oleh {post.author.name}</span>
               </div>
-              <h2 className="mt-1.5 text-xl font-semibold text-stone-900">
+              <h2 className="mt-1.5 text-xl font-bold text-slate-900">
                 <Link
                   href={`/berita/${post.slug}`}
-                  className="hover:text-emerald-800 hover:underline"
+                  className="hover:text-blue-700 hover:underline"
                 >
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-stone-700">{post.excerpt}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{post.excerpt}</p>
             </li>
           ))}
         </ul>

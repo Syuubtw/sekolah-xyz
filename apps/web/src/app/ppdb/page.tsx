@@ -62,13 +62,13 @@ export default function PpdbPublicPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <p className="text-sm font-semibold text-emerald-800">Penerimaan Peserta Didik Baru</p>
-      <h1 className="mt-2 text-3xl font-bold text-stone-900">Formulir Pendaftaran PPDB</h1>
-      <p className="mt-2 text-base text-stone-700">
+      <p className="text-sm font-semibold text-blue-700">Penerimaan Peserta Didik Baru</p>
+      <h1 className="mt-2 text-3xl font-extrabold text-slate-900">Formulir Pendaftaran PPDB</h1>
+      <p className="mt-2 text-base text-slate-700">
         Lengkapi data calon siswa dengan benar. Calon siswa yang berstatus DITERIMA akan otomatis dibuatkan akun LMS.
       </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
+      <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         {status && (
           <div
             role="alert"

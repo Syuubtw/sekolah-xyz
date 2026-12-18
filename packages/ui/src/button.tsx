@@ -7,10 +7,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-emerald-800 text-white hover:bg-emerald-900 focus-visible:ring-emerald-800',
-        secondary: 'bg-stone-100 text-stone-900 hover:bg-stone-200 focus-visible:ring-stone-500',
-        outline: 'border border-stone-300 bg-white text-stone-900 hover:bg-stone-50 focus-visible:ring-stone-500',
-        ghost: 'text-stone-700 hover:bg-stone-100 focus-visible:ring-stone-500',
+        default: 'bg-blue-700 text-white shadow-sm hover:bg-blue-800 focus-visible:ring-blue-700',
+        secondary: 'bg-blue-50 text-blue-900 hover:bg-blue-100 focus-visible:ring-blue-700',
+        outline: 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 focus-visible:ring-blue-700',
+        ghost: 'text-slate-700 hover:bg-slate-100 focus-visible:ring-blue-700',
         destructive: 'bg-red-700 text-white hover:bg-red-800 focus-visible:ring-red-700',
       },
       size: {

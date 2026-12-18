@@ -80,7 +80,7 @@ export function LmsShell({
   if (loading) {
     return (
       <main className="mx-auto flex min-h-screen max-w-5xl items-center justify-center px-6">
-        <p className="text-sm font-medium text-stone-700">Memuat portal LMS...</p>
+        <p className="text-sm font-medium text-slate-700">Memuat portal LMS...</p>
       </main>
     );
   }
@@ -88,7 +88,7 @@ export function LmsShell({
   if (error) {
     return (
       <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-start justify-center px-6">
-        <div role="alert" className="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+        <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
           {error}
         </div>
         <Button className="mt-4" onClick={() => router.push('/login')}>
@@ -101,41 +101,26 @@ export function LmsShell({
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-stone-50">
-      <header className="border-b border-stone-200 bg-white">
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-blue-950 text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="text-base font-bold text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+          <Link
+            href="/"
+            className="flex min-h-[44px] items-center gap-2.5 text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-extrabold text-white"
             >
-              LMS SMA Negeri XYZ
-            </Link>
-            <nav aria-label="Navigasi LMS" className="hidden items-center gap-1 md:flex">
-              {LMS_NAV.map((item) => {
-                const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      active
-                        ? 'bg-emerald-50 text-emerald-900'
-                        : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+              XYZ
+            </span>
+            <span>LMS SMA Negeri XYZ</span>
+          </Link>
 
           <div className="hidden items-center gap-3 md:flex">
             <a
               href={WEB_URL}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-900 hover:bg-stone-50"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-blue-700 bg-blue-900 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-blue-800"
             >
               Website Profil
             </a>
@@ -149,14 +134,37 @@ export function LmsShell({
             aria-expanded={menuOpen}
             aria-controls="lms-mobile-nav"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md border border-stone-300 bg-white px-3 text-sm font-medium text-stone-900 md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-blue-700 bg-blue-900 px-3 text-sm font-medium text-white md:hidden"
           >
             {menuOpen ? 'Tutup' : 'Menu'}
           </button>
         </div>
 
+        {/* Desktop Sub-Navbar */}
+        <nav aria-label="Navigasi LMS" className="hidden border-t border-slate-200 bg-white md:block">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-1.5 sm:px-6">
+            {LMS_NAV.map((item) => {
+              const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex min-h-[40px] items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-blue-700 font-semibold text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
         {menuOpen && (
-          <nav id="lms-mobile-nav" aria-label="Navigasi LMS Mobile" className="border-t border-stone-200 bg-white px-4 py-3 md:hidden">
+          <nav id="lms-mobile-nav" aria-label="Navigasi LMS Mobile" className="border-t border-slate-200 bg-white px-4 py-3 text-slate-900 md:hidden">
             <ul className="space-y-1">
               {LMS_NAV.map((item) => {
                 const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -164,8 +172,8 @@ export function LmsShell({
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium ${
-                        active ? 'bg-emerald-50 text-emerald-900' : 'text-stone-700'
+                      className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium ${
+                        active ? 'bg-blue-700 font-semibold text-white' : 'text-slate-700 hover:bg-slate-100'
                       }`}
                     >
                       {item.label}
@@ -174,10 +182,10 @@ export function LmsShell({
                 );
               })}
             </ul>
-            <div className="mt-3 flex flex-wrap gap-2 border-t border-stone-200 pt-3">
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-200 pt-3">
               <a
                 href={WEB_URL}
-                className="inline-flex min-h-[44px] items-center rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-900"
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900"
               >
                 Website Profil
               </a>
@@ -190,10 +198,10 @@ export function LmsShell({
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-6 border-b border-stone-200 pb-4">
-          <h1 className="text-2xl font-bold text-stone-900">{title}</h1>
-          <p className="mt-1 text-sm text-stone-700">
-            Masuk sebagai <span className="font-semibold text-stone-900">{user.name}</span> ({user.email})
+        <div className="mb-6 border-b border-slate-200 pb-4">
+          <h1 className="text-2xl font-extrabold text-slate-900">{title}</h1>
+          <p className="mt-1 text-sm text-slate-700">
+            Masuk sebagai <span className="font-semibold text-slate-900">{user.name}</span> ({user.email})
           </p>
         </div>
         {children(user)}

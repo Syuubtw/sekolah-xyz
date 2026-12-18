@@ -23,19 +23,13 @@ export function AuthBridgeButton() {
         return body.data.user;
       })
       .then((foundUser) => {
-        if (active) {
-          setUser(foundUser);
-        }
+        if (active) setUser(foundUser);
       })
       .catch(() => {
-        if (active) {
-          setUser(null);
-        }
+        if (active) setUser(null);
       })
       .finally(() => {
-        if (active) {
-          setChecked(true);
-        }
+        if (active) setChecked(true);
       });
 
     return () => {
@@ -43,22 +37,11 @@ export function AuthBridgeButton() {
     };
   }, []);
 
-  if (!checked) {
-    return (
-      <a
-        href={`${LMS_URL}/login`}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-800 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
-      >
-        Login LMS
-      </a>
-    );
-  }
-
-  if (user) {
+  if (checked && user) {
     return (
       <a
         href={LMS_URL}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-800 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
+        className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
       >
         Ke Dashboard ({user.name.split(' ')[0]})
       </a>
@@ -68,7 +51,7 @@ export function AuthBridgeButton() {
   return (
     <a
       href={`${LMS_URL}/login`}
-      className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-800 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
     >
       Login LMS
     </a>

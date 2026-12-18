@@ -20,14 +20,14 @@ export default async function BeritaDetailPage({
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link
         href="/berita"
-        className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-800 hover:underline"
+        className="inline-flex min-h-[44px] items-center text-sm font-semibold text-blue-700 hover:underline"
       >
         Kembali ke Daftar Berita
       </Link>
 
-      <article className="mt-4 rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
-          <span className="rounded bg-stone-200 px-2 py-0.5 font-semibold text-stone-900">
+      <article className="mt-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+          <span className="rounded-md bg-blue-100 px-2.5 py-0.5 font-semibold text-blue-900">
             {post.category}
           </span>
           {post.publishedAt && (
