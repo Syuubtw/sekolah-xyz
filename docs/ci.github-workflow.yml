@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @sekolah-xyz/api exec prisma generate
+      - run: pnpm -r typecheck
+      - run: pnpm --filter @sekolah-xyz/api test
+      - run: pnpm --filter @sekolah-xyz/types build
+      - run: pnpm --filter @sekolah-xyz/api build
+      - run: pnpm --filter @sekolah-xyz/web build
+      - run: pnpm --filter @sekolah-xyz/lms build

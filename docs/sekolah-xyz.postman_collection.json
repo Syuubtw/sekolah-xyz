@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Sistem Website Profil & LMS Sekolah XYZ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "School Profile & Stats", "request": { "method": "GET", "url": "{{baseUrl}}/public/school-profile" } },
+        { "name": "Public Teachers", "request": { "method": "GET", "url": "{{baseUrl}}/public/teachers" } },
+        { "name": "Public Posts", "request": { "method": "GET", "url": "{{baseUrl}}/public/posts" } },
+        {
+          "name": "Submit PPDB",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Bima Sakti\",\"nisn\":\"0099112233\",\"email\":\"bima@example.com\",\"phone\":\"08123456789\",\"previousSchool\":\"SMPN 2 Jakarta\",\"parentName\":\"Bapak Bima\",\"parentPhone\":\"08129876543\"}"
+            },
+            "url": "{{baseUrl}}/public/ppdb"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@sekolahxyz.sch.id\",\"password\":\"Password123!\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        { "name": "Current User (Me)", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "CBT & Grading",
+      "item": [
+        { "name": "List CBT Exams", "request": { "method": "GET", "url": "{{baseUrl}}/cbt/exams" } },
+        { "name": "Get Report Card", "request": { "method": "GET", "url": "{{baseUrl}}/grading/report-card" } }
+      ]
+    },
+    {
+      "name": "Finance & Webhooks",
+      "item": [
+        { "name": "List Kas Kelas Ledgers", "request": { "method": "GET", "url": "{{baseUrl}}/finance/ledgers?fundType=KAS_KELAS" } },
+        { "name": "List SPP Invoices", "request": { "method": "GET", "url": "{{baseUrl}}/finance/spp" } },
+        {
+          "name": "SPP Payment Webhook (Sandbox)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-webhook-signature", "value": "sandbox-demo-signature" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"invoiceId\":\"<invoice-id>\",\"idempotencyKey\":\"spp-demo-1\",\"paymentRef\":\"REF-001\",\"status\":\"SETTLEMENT\"}"
+            },
+            "url": "{{baseUrl}}/webhooks/payment"
+          }
+        }
+      ]
+    }
+  ]
+}
