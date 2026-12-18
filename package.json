@@ -1,0 +1,19 @@
+{
+  "name": "sekolah-xyz",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @sekolah-xyz/api db:generate",
+    "db:migrate": "pnpm --filter @sekolah-xyz/api db:migrate",
+    "db:seed": "pnpm --filter @sekolah-xyz/api db:seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  }
+}

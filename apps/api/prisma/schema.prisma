@@ -1,0 +1,521 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum RoleName {
+  SUPER_ADMIN
+  ADMIN_HUMAS
+  KEPALA_SEKOLAH
+  GURU_MAPEL
+  WALI_KELAS
+  GURU_BK
+  GURU_PEMBINA
+  BENDAHARA_SEKOLAH
+  BENDAHARA_KOMITE
+  BENDAHARA_OSIS
+  BENDAHARA_KELAS
+  MURID
+  ORANG_TUA
+  GUEST
+}
+
+enum ScopeType {
+  GLOBAL
+  CLASS
+  SUBJECT
+  ORG
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum Semester {
+  GANJIL
+  GENAP
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  PROMOTED
+  DROPOUT
+}
+
+enum AttendanceStatus {
+  HADIR
+  TERLAMBAT
+  IZIN
+  SAKIT
+  ALPHA
+  BOLOS
+}
+
+enum ExamType {
+  UH
+  UTS
+  UAS
+  TRYOUT
+}
+
+enum ApprovalStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum FundType {
+  SPP
+  KAS_KELAS
+  KAS_OSIS
+  DANA_KOMITE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum PostCategory {
+  BERITA
+  PENGUMUMAN
+  PRESTASI
+  EVENT
+}
+
+enum PostVisibility {
+  PUBLIC
+  INTERNAL
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum PpdbStatus {
+  PENDING
+  VERIFIED
+  ACCEPTED
+  REJECTED
+}
+
+// ==========================================
+// 1. AUTHENTICATION & ACCESS CONTROL
+// ==========================================
+
+model User {
+  id              String     @id @default(uuid())
+  name            String
+  email           String     @unique
+  passwordHash    String     @map("password_hash")
+  phone           String?
+  nisnNip         String?    @unique @map("nisn_nip")
+  status          UserStatus @default(ACTIVE)
+  isPublicTeacher Boolean    @default(false) @map("is_public_teacher")
+  publicTitle     String?    @map("public_title")
+  publicBio       String?    @map("public_bio")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  roles                  UserRole[]
+  auditLogs              AuditLog[]
+  homeroomClasses        Class[]              @relation("HomeroomTeacher")
+  enrollments            Enrollment[]
+  schedules              Schedule[]           @relation("TeacherSchedules")
+  studentAttendances     Attendance[]         @relation("StudentAttendances")
+  recordedAttendances    Attendance[]         @relation("RecordedAttendances")
+  leaveRequests          LeaveRequest[]       @relation("StudentLeaveRequests")
+  approvedLeaveRequests  LeaveRequest[]       @relation("ApprovedLeaveRequests")
+  learningMaterials      LearningMaterial[]
+  assignments            Assignment[]
+  submissions            Submission[]
+  cbtExams               CbtExam[]
+  grades                 Grade[]
+  createdLedgers         FinancialLedger[]    @relation("LedgerCreatedBy")
+  approvedLedgers        FinancialLedger[]    @relation("LedgerApprovedBy")
+  studentLedgers         FinancialLedger[]    @relation("LedgerStudent")
+  webPosts               WebPost[]
+  parentLinks            ParentStudentLink[]  @relation("ParentUser")
+  studentLinks           ParentStudentLink[]  @relation("StudentUser")
+
+  @@map("users")
+}
+
+model UserRole {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  roleName  RoleName  @map("role_name")
+  scopeType ScopeType @default(GLOBAL) @map("scope_type")
+  scopeId   String?   @map("scope_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleName, scopeType, scopeId])
+  @@index([userId])
+  @@index([roleName, scopeType, scopeId])
+  @@map("user_roles")
+}
+
+model ParentStudentLink {
+  id        String   @id @default(uuid())
+  parentId  String   @map("parent_id")
+  studentId String   @map("student_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  parent  User @relation("ParentUser", fields: [parentId], references: [id], onDelete: Cascade)
+  student User @relation("StudentUser", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, studentId])
+  @@map("parent_student_links")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  action    String
+  tableName String   @map("table_name")
+  recordId  String   @map("record_id")
+  metadata  Json?
+  ipAddress String?  @map("ip_address")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tableName, recordId])
+  @@index([userId])
+  @@map("audit_logs")
+}
+
+// ==========================================
+// 2. ACADEMIC CORE
+// ==========================================
+
+model AcademicYear {
+  id        String   @id @default(uuid())
+  year      String
+  semester  Semester
+  isActive  Boolean  @default(false) @map("is_active")
+  startDate DateTime @map("start_date")
+  endDate   DateTime @map("end_date")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  classes     Class[]
+  enrollments Enrollment[]
+  cbtExams    CbtExam[]
+  grades      Grade[]
+
+  @@unique([year, semester])
+  @@map("academic_years")
+}
+
+model Subject {
+  id         String   @id @default(uuid())
+  code       String   @unique
+  name       String
+  gradeLevel Int      @map("grade_level")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  schedules         Schedule[]
+  learningMaterials LearningMaterial[]
+  assignments       Assignment[]
+  cbtExams          CbtExam[]
+  grades            Grade[]
+
+  @@map("subjects")
+}
+
+model Class {
+  id                String   @id @default(uuid())
+  academicYearId    String   @map("academic_year_id")
+  homeroomTeacherId String?  @map("homeroom_teacher_id")
+  name              String
+  gradeLevel        Int      @map("grade_level")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  academicYear      AcademicYear       @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  homeroomTeacher   User?              @relation("HomeroomTeacher", fields: [homeroomTeacherId], references: [id], onDelete: SetNull)
+  enrollments       Enrollment[]
+  schedules         Schedule[]
+  learningMaterials LearningMaterial[]
+  assignments       Assignment[]
+  financialLedgers  FinancialLedger[]
+
+  @@unique([academicYearId, name])
+  @@map("classes")
+}
+
+model Enrollment {
+  id             String           @id @default(uuid())
+  studentId      String           @map("student_id")
+  classId        String           @map("class_id")
+  academicYearId String           @map("academic_year_id")
+  status         EnrollmentStatus @default(ACTIVE)
+  createdAt      DateTime         @default(now()) @map("created_at")
+
+  student      User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class        Class        @relation(fields: [classId], references: [id], onDelete: Restrict)
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+
+  @@unique([studentId, academicYearId])
+  @@index([classId])
+  @@map("enrollments")
+}
+
+model Schedule {
+  id        String   @id @default(uuid())
+  classId   String   @map("class_id")
+  subjectId String   @map("subject_id")
+  teacherId String   @map("teacher_id")
+  dayOfWeek Int      @map("day_of_week")
+  startTime String   @map("start_time")
+  endTime   String   @map("end_time")
+  room      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  class       Class        @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  teacher     User         @relation("TeacherSchedules", fields: [teacherId], references: [id], onDelete: Restrict)
+  attendances Attendance[]
+
+  @@index([classId, dayOfWeek])
+  @@index([teacherId, dayOfWeek])
+  @@map("schedules")
+}
+
+// ==========================================
+// 3. LMS, ATTENDANCE & GRADING
+// ==========================================
+
+model Attendance {
+  id           String           @id @default(uuid())
+  studentId    String           @map("student_id")
+  scheduleId   String?          @map("schedule_id")
+  date         DateTime         @db.Date
+  status       AttendanceStatus
+  notes        String?
+  recordedById String           @map("recorded_by_id")
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  student    User      @relation("StudentAttendances", fields: [studentId], references: [id], onDelete: Cascade)
+  schedule   Schedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  recordedBy User      @relation("RecordedAttendances", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  @@index([studentId, date])
+  @@index([scheduleId, date])
+  @@map("attendances")
+}
+
+model LeaveRequest {
+  id             String         @id @default(uuid())
+  studentId      String         @map("student_id")
+  date           DateTime       @db.Date
+  statusType     AttendanceStatus @map("status_type")
+  reason         String
+  attachmentUrl  String?        @map("attachment_url")
+  statusApproval ApprovalStatus @default(PENDING) @map("status_approval")
+  approvedById   String?        @map("approved_by_id")
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  student    User  @relation("StudentLeaveRequests", fields: [studentId], references: [id], onDelete: Cascade)
+  approvedBy User? @relation("ApprovedLeaveRequests", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@index([studentId, date])
+  @@map("leave_requests")
+}
+
+model LearningMaterial {
+  id          String   @id @default(uuid())
+  subjectId   String   @map("subject_id")
+  classId     String   @map("class_id")
+  teacherId   String   @map("teacher_id")
+  title       String
+  description String?
+  fileUrl     String   @map("file_url")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacher User    @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+
+  @@index([classId, subjectId])
+  @@map("learning_materials")
+}
+
+model Assignment {
+  id          String   @id @default(uuid())
+  subjectId   String   @map("subject_id")
+  classId     String   @map("class_id")
+  teacherId   String   @map("teacher_id")
+  title       String
+  description String?
+  dueDate     DateTime @map("due_date")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  class       Class        @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacher     User         @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  submissions Submission[]
+
+  @@index([classId, subjectId])
+  @@map("assignments")
+}
+
+model Submission {
+  id           String   @id @default(uuid())
+  assignmentId String   @map("assignment_id")
+  studentId    String   @map("student_id")
+  fileUrl      String   @map("file_url")
+  notes        String?
+  score        Decimal? @db.Decimal(5, 2)
+  submittedAt  DateTime @default(now()) @map("submitted_at")
+
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student    User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, studentId])
+  @@map("submissions")
+}
+
+model CbtExam {
+  id              String         @id @default(uuid())
+  subjectId       String         @map("subject_id")
+  teacherId       String         @map("teacher_id")
+  academicYearId  String         @map("academic_year_id")
+  title           String
+  examType        ExamType       @map("exam_type")
+  startTime       DateTime       @map("start_time")
+  endTime         DateTime       @map("end_time")
+  durationMinutes Int            @default(60) @map("duration_minutes")
+  statusApproval  ApprovalStatus @default(DRAFT) @map("status_approval")
+  createdAt       DateTime       @default(now()) @map("created_at")
+
+  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  teacher      User         @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  grades       Grade[]
+
+  @@index([academicYearId, subjectId])
+  @@map("cbt_exams")
+}
+
+model Grade {
+  id              String   @id @default(uuid())
+  studentId       String   @map("student_id")
+  subjectId       String   @map("subject_id")
+  examId          String?  @map("exam_id")
+  academicYearId  String   @map("academic_year_id")
+  taskScore       Decimal  @default(0) @map("task_score") @db.Decimal(5, 2)
+  examScore       Decimal  @default(0) @map("exam_score") @db.Decimal(5, 2)
+  attendanceScore Decimal  @default(0) @map("attendance_score") @db.Decimal(5, 2)
+  finalScore      Decimal  @default(0) @map("final_score") @db.Decimal(5, 2)
+  gradeLetter     String   @map("grade_letter")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  student      User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  exam         CbtExam?     @relation(fields: [examId], references: [id], onDelete: SetNull)
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+
+  @@unique([studentId, subjectId, academicYearId])
+  @@map("grades")
+}
+
+// ==========================================
+// 4. FINANCIAL LEDGER & KAS (IMMUTABLE)
+// ==========================================
+
+model FinancialLedger {
+  id               String          @id @default(uuid())
+  fundType         FundType        @map("fund_type")
+  transactionType  TransactionType @map("transaction_type")
+  amount           Decimal         @db.Decimal(14, 2)
+  description      String
+  classId          String?         @map("class_id")
+  studentId        String?         @map("student_id")
+  statusApproval   ApprovalStatus  @default(PENDING) @map("status_approval")
+  isVoided         Boolean         @default(false) @map("is_voided")
+  voidedByLedgerId String?         @map("voided_by_ledger_id")
+  createdById      String          @map("created_by_id")
+  approvedById     String?         @map("approved_by_id")
+  receiptUrl       String?         @map("receipt_url")
+  idempotencyKey   String?         @unique @map("idempotency_key")
+  createdAt        DateTime        @default(now()) @map("created_at")
+
+  class      Class? @relation(fields: [classId], references: [id], onDelete: SetNull)
+  student    User?  @relation("LedgerStudent", fields: [studentId], references: [id], onDelete: SetNull)
+  createdBy  User   @relation("LedgerCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  approvedBy User?  @relation("LedgerApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@index([fundType, classId])
+  @@index([statusApproval])
+  @@map("financial_ledgers")
+}
+
+// ==========================================
+// 5. WEBSITE PORTAL CMS & PPDB
+// ==========================================
+
+model SchoolProfile {
+  id            String   @id @default(uuid())
+  name          String
+  npsn          String   @unique
+  accreditation String
+  address       String
+  phone         String
+  email         String
+  vision        String
+  mission       String
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("school_profiles")
+}
+
+model WebPost {
+  id          String         @id @default(uuid())
+  authorId    String         @map("author_id")
+  title       String
+  slug        String         @unique
+  excerpt     String
+  content     String
+  category    PostCategory
+  visibility  PostVisibility @default(PUBLIC)
+  status      PostStatus     @default(DRAFT)
+  publishedAt DateTime?      @map("published_at")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([status, visibility, category])
+  @@map("web_posts")
+}
+
+model PpdbRegistration {
+  id              String     @id @default(uuid())
+  fullName        String     @map("full_name")
+  nisn            String     @unique
+  email           String
+  phone           String
+  previousSchool  String     @map("previous_school")
+  parentName      String     @map("parent_name")
+  parentPhone     String     @map("parent_phone")
+  status          PpdbStatus @default(PENDING)
+  convertedUserId String?    @map("converted_user_id")
+  createdAt       DateTime   @default(now()) @map("created_at")
+
+  @@map("ppdb_registrations")
+}
