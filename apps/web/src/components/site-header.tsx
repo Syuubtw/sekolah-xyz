@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: '/tentang', label: 'Tentang' },
   { href: '/guru', label: 'Direktori Guru' },
   { href: '/berita', label: 'Berita' },
+  { href: '/ppdb', label: 'PPDB' },
   { href: '/kontak', label: 'Kontak' },
 ] as const;
 

@@ -7,10 +7,15 @@ import { loginRequest } from '../../lib/api';
 
 const DEMO_ACCOUNTS = [
   { label: 'Super Admin', email: 'admin@sekolahxyz.sch.id' },
+  { label: 'Kepala Sekolah', email: 'kepsek@sekolahxyz.sch.id' },
+  { label: 'Admin Humas', email: 'humas@sekolahxyz.sch.id' },
   { label: 'Wali Kelas', email: 'ratna.guru@sekolahxyz.sch.id' },
   { label: 'Guru Mapel', email: 'hendra.fisika@sekolahxyz.sch.id' },
+  { label: 'Guru BK', email: 'bk@sekolahxyz.sch.id' },
+  { label: 'Bendahara Sekolah', email: 'tu.keuangan@sekolahxyz.sch.id' },
   { label: 'Bendahara Kelas', email: 'siti.murid@sekolahxyz.sch.id' },
   { label: 'Murid', email: 'andi.murid@sekolahxyz.sch.id' },
+  { label: 'Orang Tua', email: 'ortu.andi@sekolahxyz.sch.id' },
 ] as const;
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3000';

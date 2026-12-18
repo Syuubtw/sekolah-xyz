@@ -14,6 +14,7 @@ import { Roles } from '../../common/decorators/roles.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { ScopedRolesGuard } from '../../common/guards/scoped-roles.guard';
 import { ApproveLedgerDto, CreateLedgerDto } from './dto/finance.dto';
+import { GenerateSppDto } from './dto/spp.dto';
 import { FinanceService } from './finance.service';
 
 @Controller('finance')
@@ -55,5 +56,18 @@ export class FinanceController {
   async voidLedger(@Param('id') id: string, @CurrentUser() user: AuthUserDto) {
     const data = await this.financeService.voidLedger(id, user);
     return { success: true, message: 'Transaksi berhasil di-void dengan jurnal pembalik', data };
+  }
+
+  @Get('spp')
+  async listSpp(@CurrentUser() user: AuthUserDto) {
+    const data = await this.financeService.listSppInvoices(user);
+    return { success: true, message: 'Daftar tagihan SPP berhasil diambil', data };
+  }
+
+  @Post('spp/generate')
+  @Roles(RoleName.BENDAHARA_SEKOLAH, RoleName.SUPER_ADMIN)
+  async generateSpp(@Body() dto: GenerateSppDto) {
+    const data = await this.financeService.generateSppInvoices(dto);
+    return { success: true, message: 'Tagihan SPP bulanan berhasil dibuat', data };
   }
 }

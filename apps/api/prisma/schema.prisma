@@ -112,6 +112,22 @@ enum PpdbStatus {
   REJECTED
 }
 
+enum CbtSessionStatus {
+  IN_PROGRESS
+  GRADING
+  SUBMITTED
+}
+
+enum BehaviorType {
+  VIOLATION
+  ACHIEVEMENT
+}
+
+enum SppStatus {
+  UNPAID
+  PAID
+}
+
 // ==========================================
 // 1. AUTHENTICATION & ACCESS CONTROL
 // ==========================================
@@ -143,6 +159,7 @@ model User {
   assignments            Assignment[]
   submissions            Submission[]
   cbtExams               CbtExam[]
+  cbtSessions            CbtSession[]
   grades                 Grade[]
   createdLedgers         FinancialLedger[]    @relation("LedgerCreatedBy")
   approvedLedgers        FinancialLedger[]    @relation("LedgerApprovedBy")
@@ -150,6 +167,10 @@ model User {
   webPosts               WebPost[]
   parentLinks            ParentStudentLink[]  @relation("ParentUser")
   studentLinks           ParentStudentLink[]  @relation("StudentUser")
+  behaviorLogs           BehaviorLog[]        @relation("StudentBehaviorLogs")
+  recordedBehaviorLogs   BehaviorLog[]        @relation("RecordedBehaviorLogs")
+  truancyAlerts          TruancyAlert[]
+  sppInvoices            SppInvoice[]
 
   @@map("users")
 }
@@ -213,10 +234,11 @@ model AcademicYear {
   endDate   DateTime @map("end_date")
   createdAt DateTime @default(now()) @map("created_at")
 
-  classes     Class[]
-  enrollments Enrollment[]
-  cbtExams    CbtExam[]
-  grades      Grade[]
+  classes        Class[]
+  enrollments    Enrollment[]
+  cbtExams       CbtExam[]
+  grades         Grade[]
+  gradingWeights GradingWeight[]
 
   @@unique([year, semester])
   @@map("academic_years")
@@ -234,6 +256,7 @@ model Subject {
   assignments       Assignment[]
   cbtExams          CbtExam[]
   grades            Grade[]
+  gradingWeights    GradingWeight[]
 
   @@map("subjects")
 }
@@ -403,13 +426,91 @@ model CbtExam {
   statusApproval  ApprovalStatus @default(DRAFT) @map("status_approval")
   createdAt       DateTime       @default(now()) @map("created_at")
 
-  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
-  teacher      User         @relation(fields: [teacherId], references: [id], onDelete: Restrict)
-  academicYear AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  subject      Subject       @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  teacher      User          @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  academicYear AcademicYear  @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  questions    CbtQuestion[]
+  sessions     CbtSession[]
   grades       Grade[]
 
   @@index([academicYearId, subjectId])
   @@map("cbt_exams")
+}
+
+model CbtQuestion {
+  id         String   @id @default(uuid())
+  examId     String   @map("exam_id")
+  prompt     String
+  points     Int      @default(10)
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  exam    CbtExam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  options CbtOption[]
+  answers CbtAnswer[]
+
+  @@index([examId])
+  @@map("cbt_questions")
+}
+
+model CbtOption {
+  id         String  @id @default(uuid())
+  questionId String  @map("question_id")
+  label      String
+  isCorrect  Boolean @default(false) @map("is_correct")
+
+  question CbtQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@map("cbt_options")
+}
+
+model CbtSession {
+  id             String           @id @default(uuid())
+  examId         String           @map("exam_id")
+  studentId      String           @map("student_id")
+  startedAt      DateTime         @default(now()) @map("started_at")
+  serverEndTime  DateTime         @map("server_end_time")
+  submittedAt    DateTime?        @map("submitted_at")
+  score          Decimal?         @db.Decimal(5, 2)
+  status         CbtSessionStatus @default(IN_PROGRESS)
+  questionOrder  Json             @map("question_order")
+  optionOrder    Json             @map("option_order")
+  violationCount Int              @default(0) @map("violation_count")
+
+  exam       CbtExam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student    User              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers    CbtAnswer[]
+  violations CbtViolationLog[]
+
+  @@unique([examId, studentId])
+  @@map("cbt_sessions")
+}
+
+model CbtAnswer {
+  id               String   @id @default(uuid())
+  sessionId        String   @map("session_id")
+  questionId       String   @map("question_id")
+  selectedOptionId String?  @map("selected_option_id")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  session  CbtSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question CbtQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, questionId])
+  @@map("cbt_answers")
+}
+
+model CbtViolationLog {
+  id        String   @id @default(uuid())
+  sessionId String   @map("session_id")
+  eventType String   @map("event_type")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  session CbtSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("cbt_violation_logs")
 }
 
 model Grade {
@@ -432,6 +533,69 @@ model Grade {
 
   @@unique([studentId, subjectId, academicYearId])
   @@map("grades")
+}
+
+model GradingWeight {
+  id               String @id @default(uuid())
+  subjectId        String @map("subject_id")
+  academicYearId   String @map("academic_year_id")
+  taskWeight       Int    @default(30) @map("task_weight")
+  examWeight       Int    @default(50) @map("exam_weight")
+  attendanceWeight Int    @default(20) @map("attendance_weight")
+
+  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+
+  @@unique([subjectId, academicYearId])
+  @@map("grading_weights")
+}
+
+model BehaviorLog {
+  id           String       @id @default(uuid())
+  studentId    String       @map("student_id")
+  recordedById String       @map("recorded_by_id")
+  type         BehaviorType
+  points       Int
+  description  String
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  student    User @relation("StudentBehaviorLogs", fields: [studentId], references: [id], onDelete: Cascade)
+  recordedBy User @relation("RecordedBehaviorLogs", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  @@index([studentId])
+  @@map("behavior_logs")
+}
+
+model TruancyAlert {
+  id            String   @id @default(uuid())
+  studentId     String   @map("student_id")
+  scheduleId    String   @map("schedule_id")
+  date          DateTime @db.Date
+  status        String   @default("OPEN")
+  notifiedRoles Json     @map("notified_roles")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, scheduleId, date])
+  @@map("truancy_alerts")
+}
+
+model SppInvoice {
+  id         String    @id @default(uuid())
+  studentId  String    @map("student_id")
+  month      Int
+  year       Int
+  amount     Decimal   @db.Decimal(14, 2)
+  status     SppStatus @default(UNPAID)
+  paymentRef String?   @unique @map("payment_ref")
+  paidAt     DateTime? @map("paid_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, month, year])
+  @@map("spp_invoices")
 }
 
 // ==========================================

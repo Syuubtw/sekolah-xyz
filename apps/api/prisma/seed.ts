@@ -6,6 +6,8 @@ import {
   PostCategory,
   PostStatus,
   PostVisibility,
+  ExamType,
+  ApprovalStatus,
 } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 
@@ -328,6 +330,172 @@ async function main() {
       publishedAt: new Date('2025-09-02T10:00:00.000Z'),
     },
   });
+
+  const kepsek = await prisma.user.upsert({
+    where: { email: 'kepsek@sekolahxyz.sch.id' },
+    update: {},
+    create: {
+      name: 'Dr. Suryadi, M.Pd.',
+      email: 'kepsek@sekolahxyz.sch.id',
+      passwordHash,
+      nisnNip: '197504102000031002',
+      roles: {
+        create: {
+          roleName: RoleName.KEPALA_SEKOLAH,
+          scopeType: ScopeType.GLOBAL,
+        },
+      },
+    },
+  });
+
+  const existingExam = await prisma.cbtExam.findFirst({
+    where: { title: 'Ulangan Harian 1 Fisika: Kinematika' },
+  });
+
+  if (!existingExam) {
+    await prisma.cbtExam.create({
+      data: {
+        subjectId: fisSubject.id,
+        teacherId: guruMapel.id,
+        academicYearId: academicYear.id,
+        title: 'Ulangan Harian 1 Fisika: Kinematika',
+        examType: ExamType.UH,
+        startTime: new Date('2025-07-01T00:00:00.000Z'),
+        endTime: new Date('2027-12-31T23:59:59.000Z'),
+        durationMinutes: 45,
+        statusApproval: ApprovalStatus.APPROVED,
+        questions: {
+          create: [
+            {
+              prompt: 'Satuan SI untuk percepatan adalah...',
+              points: 50,
+              orderIndex: 1,
+              options: {
+                create: [
+                  { label: 'm/s²', isCorrect: true },
+                  { label: 'm/s', isCorrect: false },
+                  { label: 'N·m', isCorrect: false },
+                  { label: 'kg·m/s', isCorrect: false },
+                ],
+              },
+            },
+            {
+              prompt: 'Sebuah benda bergerak lurus beraturan dengan kecepatan 10 m/s selama 5 detik. Jarak tempuhnya adalah...',
+              points: 50,
+              orderIndex: 2,
+              options: {
+                create: [
+                  { label: '50 meter', isCorrect: true },
+                  { label: '2 meter', isCorrect: false },
+                  { label: '15 meter', isCorrect: false },
+                  { label: '25 meter', isCorrect: false },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    });
+  }
+
+  void kepsek;
+
+  const guruBk = await prisma.user.upsert({
+    where: { email: 'bk@sekolahxyz.sch.id' },
+    update: {},
+    create: {
+      name: 'Dra. Maya Kusuma',
+      email: 'bk@sekolahxyz.sch.id',
+      passwordHash,
+      nisnNip: '198209152008012004',
+      roles: {
+        create: {
+          roleName: RoleName.GURU_BK,
+          scopeType: ScopeType.GLOBAL,
+        },
+      },
+    },
+  });
+
+  const ortuAndi = await prisma.user.upsert({
+    where: { email: 'ortu.andi@sekolahxyz.sch.id' },
+    update: {},
+    create: {
+      name: 'Heri Pratama (Wali Andi)',
+      email: 'ortu.andi@sekolahxyz.sch.id',
+      passwordHash,
+      roles: {
+        create: {
+          roleName: RoleName.ORANG_TUA,
+          scopeType: ScopeType.GLOBAL,
+        },
+      },
+    },
+  });
+
+  await prisma.parentStudentLink.upsert({
+    where: {
+      parentId_studentId: {
+        parentId: ortuAndi.id,
+        studentId: murid.id,
+      },
+    },
+    update: {},
+    create: {
+      parentId: ortuAndi.id,
+      studentId: murid.id,
+    },
+  });
+
+  void guruBk;
+
+  const bendaharaSekolah = await prisma.user.upsert({
+    where: { email: 'tu.keuangan@sekolahxyz.sch.id' },
+    update: {},
+    create: {
+      name: 'Rina Marlina, S.E.',
+      email: 'tu.keuangan@sekolahxyz.sch.id',
+      passwordHash,
+      nisnNip: '198811022014022001',
+      roles: {
+        create: { roleName: RoleName.BENDAHARA_SEKOLAH, scopeType: ScopeType.GLOBAL },
+      },
+    },
+  });
+
+  const adminHumas = await prisma.user.upsert({
+    where: { email: 'humas@sekolahxyz.sch.id' },
+    update: {},
+    create: {
+      name: 'Fajar Nugroho, S.I.Kom.',
+      email: 'humas@sekolahxyz.sch.id',
+      passwordHash,
+      nisnNip: '199002142015031004',
+      roles: {
+        create: { roleName: RoleName.ADMIN_HUMAS, scopeType: ScopeType.GLOBAL },
+      },
+    },
+  });
+
+  await prisma.sppInvoice.upsert({
+    where: {
+      studentId_month_year: {
+        studentId: murid.id,
+        month: 12,
+        year: 2026,
+      },
+    },
+    update: {},
+    create: {
+      studentId: murid.id,
+      month: 12,
+      year: 2026,
+      amount: 350000,
+    },
+  });
+
+  void bendaharaSekolah;
+  void adminHumas;
 
   console.log('Seed completed:', {
     academicYear: `${academicYear.year} ${academicYear.semester}`,

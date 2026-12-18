@@ -9,10 +9,15 @@ import { fetchCurrentUser, logoutRequest } from '../lib/api';
 
 const LMS_NAV = [
   { href: '/', label: 'Dashboard' },
-  { href: '/akademik', label: 'Akademik & Jadwal' },
-  { href: '/pembelajaran', label: 'Materi & Tugas' },
-  { href: '/presensi', label: 'Presensi & Izin' },
+  { href: '/akademik', label: 'Akademik' },
+  { href: '/pembelajaran', label: 'Materi' },
+  { href: '/presensi', label: 'Presensi' },
+  { href: '/cbt', label: 'CBT' },
+  { href: '/bk', label: 'BK' },
+  { href: '/rapor', label: 'Rapor' },
   { href: '/kas-kelas', label: 'Kas Kelas' },
+  { href: '/keuangan', label: 'SPP' },
+  { href: '/ppdb', label: 'PPDB' },
 ] as const;
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3000';

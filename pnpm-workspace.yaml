@@ -9,3 +9,4 @@ allowBuilds:
   "prisma": true
   "sharp": true
   "@tailwindcss/oxide": true
+  "msgpackr-extract": true

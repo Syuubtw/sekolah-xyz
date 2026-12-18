@@ -74,6 +74,33 @@ export default function LmsDashboardPage() {
               </p>
             </Link>
             <Link
+              href="/cbt"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Ujian CBT</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Bank soal, persetujuan paket ujian, timer server, auto-save, dan monitoring.
+              </p>
+            </Link>
+            <Link
+              href="/bk"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">BK &amp; Deteksi Bolos</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Poin pelanggaran/prestasi dan alert otomatis siswa bolos jam pelajaran.
+              </p>
+            </Link>
+            <Link
+              href="/rapor"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Nilai &amp; Rapor</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Kalkulasi nilai berbobot dan cetak rapor hasil belajar siswa.
+              </p>
+            </Link>
+            <Link
               href="/kas-kelas"
               className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
             >

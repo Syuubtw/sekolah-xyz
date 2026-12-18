@@ -20,9 +20,11 @@
     "@prisma/client": "^6.6.0",
     "@sekolah-xyz/types": "workspace:*",
     "bcryptjs": "^3.0.2",
+    "bullmq": "^6.7.15",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "cookie-parser": "^1.4.7",
+    "ioredis": "^6.2.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },

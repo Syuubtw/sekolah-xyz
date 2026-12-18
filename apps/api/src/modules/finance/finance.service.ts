@@ -14,6 +14,7 @@ import {
 } from '@sekolah-xyz/types';
 import { PrismaService } from '../../prisma/prisma.service';
 import { ApproveLedgerDto, CreateLedgerDto } from './dto/finance.dto';
+import { GenerateSppDto } from './dto/spp.dto';
 
 export const KAS_KELAS_APPROVAL_THRESHOLD = 100_000;
 
@@ -219,6 +220,69 @@ export class FinanceService {
 
       return reversal;
     });
+  }
+
+  async listSppInvoices(user: AuthUserDto) {
+    const isFinanceStaff = user.roles.some((r) =>
+      [RoleName.BENDAHARA_SEKOLAH, RoleName.KEPALA_SEKOLAH, RoleName.SUPER_ADMIN].includes(
+        r.roleName,
+      ),
+    );
+
+    let studentIds: string[] | undefined;
+    if (!isFinanceStaff) {
+      const isParent = user.roles.some((r) => r.roleName === RoleName.ORANG_TUA);
+      if (isParent) {
+        const links = await this.prisma.parentStudentLink.findMany({
+          where: { parentId: user.id },
+          select: { studentId: true },
+        });
+        studentIds = links.map((l) => l.studentId);
+      } else {
+        studentIds = [user.id];
+      }
+    }
+
+    return this.prisma.sppInvoice.findMany({
+      where: studentIds ? { studentId: { in: studentIds } } : undefined,
+      include: {
+        student: { select: { id: true, name: true, nisnNip: true } },
+      },
+      orderBy: [{ year: 'desc' }, { month: 'desc' }],
+    });
+  }
+
+  async generateSppInvoices(dto: GenerateSppDto) {
+    const activeEnrollments = await this.prisma.enrollment.findMany({
+      where: { academicYear: { isActive: true } },
+      select: { studentId: true },
+    });
+
+    let createdCount = 0;
+    for (const enr of activeEnrollments) {
+      const existing = await this.prisma.sppInvoice.findUnique({
+        where: {
+          studentId_month_year: {
+            studentId: enr.studentId,
+            month: dto.month,
+            year: dto.year,
+          },
+        },
+      });
+      if (!existing) {
+        await this.prisma.sppInvoice.create({
+          data: {
+            studentId: enr.studentId,
+            month: dto.month,
+            year: dto.year,
+            amount: dto.amount,
+          },
+        });
+        createdCount += 1;
+      }
+    }
+
+    return { createdCount };
   }
 
   private resolveUserClassId(user: AuthUserDto): string | undefined {

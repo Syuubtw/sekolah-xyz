@@ -1,10 +1,15 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { PostCategory } from '@prisma/client';
+import { CreatePpdbDto } from '../ppdb/dto/ppdb.dto';
+import { PpdbService } from '../ppdb/ppdb.service';
 import { PublicService } from './public.service';
 
 @Controller('public')
 export class PublicController {
-  constructor(private readonly publicService: PublicService) {}
+  constructor(
+    private readonly publicService: PublicService,
+    private readonly ppdbService: PpdbService,
+  ) {}
 
   @Get('school-profile')
   async getSchoolProfile() {
@@ -53,6 +58,16 @@ export class PublicController {
     return {
       success: true,
       message: 'Detail berita berhasil diambil',
+      data,
+    };
+  }
+
+  @Post('ppdb')
+  async submitPpdb(@Body() dto: CreatePpdbDto) {
+    const data = await this.ppdbService.submitRegistration(dto);
+    return {
+      success: true,
+      message: 'Pendaftaran PPDB berhasil dikirim',
       data,
     };
   }
