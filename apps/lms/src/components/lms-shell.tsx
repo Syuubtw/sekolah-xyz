@@ -108,12 +108,13 @@ export function LmsShell({
             href="/"
             className="flex min-h-[44px] items-center gap-2.5 text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-extrabold text-white"
-            >
-              XYZ
-            </span>
+            <img
+              src="/images/logo-sekolah.svg"
+              alt="Logo SMA Negeri XYZ"
+              width={34}
+              height={34}
+              className="h-8 w-8 shrink-0"
+            />
             <span>LMS SMA Negeri XYZ</span>
           </Link>
 

@@ -52,12 +52,13 @@ export default function LoginPage() {
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 p-10 text-white lg:col-span-5 lg:flex">
         <div>
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-extrabold text-white shadow-sm"
-            >
-              XYZ
-            </span>
+            <img
+              src="/images/logo-sekolah.svg"
+              alt="Logo SMA Negeri XYZ"
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0"
+            />
             <div>
               <p className="text-base font-bold">SMA Negeri XYZ</p>
               <p className="text-xs text-blue-200">Learning Management &amp; Finance Portal</p>

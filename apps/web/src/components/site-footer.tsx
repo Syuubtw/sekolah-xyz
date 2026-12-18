@@ -15,13 +15,14 @@ export function SiteFooter({
     <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-xs font-bold text-white"
-            >
-              XYZ
-            </span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/logo-sekolah.svg"
+              alt={`Logo ${schoolName}`}
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0"
+            />
             <p className="text-base font-bold text-white">{schoolName}</p>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">{address}</p>

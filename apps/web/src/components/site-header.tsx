@@ -41,12 +41,13 @@ export function SiteHeader({ schoolName }: { schoolName: string }) {
           href="/"
           className="flex min-h-[44px] items-center gap-3 text-base font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-900 text-xs font-extrabold tracking-tight text-white shadow-sm"
-          >
-            XYZ
-          </span>
+          <img
+            src="/images/logo-sekolah.svg"
+            alt={`Logo ${schoolName}`}
+            width={38}
+            height={38}
+            className="h-9 w-9 shrink-0"
+          />
           <span className="tracking-tight">{schoolName}</span>
         </Link>
 

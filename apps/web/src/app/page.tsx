@@ -1,11 +1,35 @@
 import Link from 'next/link';
 import { AuthBridgeButton } from '../components/auth-bridge-button';
 import { FacilityShowcase } from '../components/facility-showcase';
+import { FaqAccordion } from '../components/faq-accordion';
 import { HeroSearch } from '../components/hero-search';
 import { ProgramExplorer } from '../components/program-explorer';
 import { getPublicPosts, getSchoolProfile } from '../lib/public-api';
 
 export const revalidate = 60;
+
+const PPDB_FLOW = [
+  {
+    step: '01',
+    title: 'Isi Formulir Online',
+    desc: 'Lengkapi data calon siswa, NISN, asal sekolah, dan kontak orang tua pada halaman PPDB.',
+  },
+  {
+    step: '02',
+    title: 'Verifikasi Humas',
+    desc: 'Tim Admin Humas memeriksa kelengkapan data pendaftar langsung melalui portal LMS.',
+  },
+  {
+    step: '03',
+    title: 'Status Diterima',
+    desc: 'Pendaftar yang dinyatakan DITERIMA otomatis dikonversi menjadi akun Murid aktif.',
+  },
+  {
+    step: '04',
+    title: 'Akses Portal LMS',
+    desc: 'Siswa dan Orang Tua langsung mendapat akses jadwal, materi, presensi, dan tagihan SPP.',
+  },
+] as const;
 
 export default async function HomePage() {
   const [profileData, posts] = await Promise.all([
@@ -18,16 +42,26 @@ export default async function HomePage() {
 
   return (
     <main>
-      {/* Hero Section: Split Editorial + Quick Search + Live Stats */}
+      {/* Hero Section: School Crest + Headline + Search + Campus Photo */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-blue-50 via-white to-sky-50">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
           <div className="lg:col-span-6">
-            <p className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
-              {profile
-                ? `NPSN ${profile.npsn} · Akreditasi ${profile.accreditation}`
-                : 'Portal Resmi Sekolah'}
-            </p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
+            <div className="inline-flex items-center gap-2.5 rounded-xl border border-blue-200 bg-white px-3.5 py-2 shadow-sm">
+              <img
+                src="/images/logo-sekolah.svg"
+                alt={`Lambang ${profile?.name ?? 'SMA Negeri XYZ'}`}
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0"
+              />
+              <span className="text-xs font-bold text-blue-900">
+                {profile
+                  ? `NPSN ${profile.npsn} · Akreditasi ${profile.accreditation}`
+                  : 'Portal Resmi Sekolah'}
+              </span>
+            </div>
+
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
               {profile?.name ?? 'SMA Negeri XYZ'}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
@@ -55,7 +89,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-blue-950/10">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-blue-950/10">
               <img
                 src="/images/hero-campus.jpg"
                 alt="Gedung utama dan halaman SMA Negeri XYZ"
@@ -64,6 +98,20 @@ export default async function HomePage() {
                 fetchPriority="high"
                 className="aspect-video w-full rounded-xl object-cover"
               />
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-900 px-4 py-3 text-white">
+                <div>
+                  <p className="text-xs font-medium text-sky-300">Lokasi Kampus</p>
+                  <p className="text-sm font-semibold">
+                    {profile?.address ?? 'Jl. Pendidikan No. 45, Jakarta Selatan'}
+                  </p>
+                </div>
+                <Link
+                  href="/kontak"
+                  className="inline-flex min-h-[36px] items-center rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-600"
+                >
+                  Hubungi TU
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -111,11 +159,97 @@ export default async function HomePage() {
       {/* Interactive Program Explorer */}
       <ProgramExplorer />
 
+      {/* Sambutan Kepala Sekolah & Misi Pendidikan */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="sambutan-heading">
+        <div className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+              <img
+                src="/images/library-hall.jpg"
+                alt="Perpustakaan dan ruang akademik SMA Negeri XYZ"
+                width={1280}
+                height={720}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/logo-sekolah.svg"
+                alt="Logo SMA Negeri XYZ"
+                width={32}
+                height={32}
+                className="h-8 w-8 shrink-0"
+              />
+              <p className="text-sm font-semibold text-blue-700">Sambutan Kepala Sekolah</p>
+            </div>
+            <h2 id="sambutan-heading" className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              Membangun Budaya Belajar Terukur dan Transparan
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-700">
+              {profile?.mission ??
+                'Menyelenggarakan pembelajaran berbasis proyek dan evaluasi terukur serta mengintegrasikan teknologi dalam tata kelola akademik.'}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
+              <div>
+                <p className="text-base font-bold text-slate-900">Dr. Suryadi, M.Pd.</p>
+                <p className="text-xs font-medium text-slate-600">
+                  Kepala Sekolah · {profile?.name ?? 'SMA Negeri XYZ'}
+                </p>
+              </div>
+              <Link
+                href="/guru"
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-900 hover:bg-blue-100"
+              >
+                Lihat Direktori Pengajar
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Interactive Facility Gallery + Lightbox */}
       <FacilityShowcase />
 
+      {/* Alur PPDB Online */}
+      <section className="border-y border-slate-200 bg-blue-950 py-14 text-white" aria-labelledby="ppdb-flow-heading">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold text-sky-300">Penerimaan Peserta Didik Baru</p>
+              <h2 id="ppdb-flow-heading" className="mt-1 text-2xl font-extrabold sm:text-3xl">
+                Alur Pendaftaran PPDB Online
+              </h2>
+            </div>
+            <Link
+              href="/ppdb"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-blue-950 shadow-sm hover:bg-blue-50"
+            >
+              Isi Formulir PPDB
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PPDB_FLOW.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-blue-800/80 bg-blue-900/50 p-6"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-extrabold text-white">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-blue-100">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Latest News Grid */}
-      <section className="border-t border-slate-200 bg-white py-14">
+      <section className="border-b border-slate-200 bg-white py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
@@ -179,15 +313,18 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Interactive FAQ */}
+      <FaqAccordion />
+
       {/* Navy CTA Banner */}
       <section className="bg-gradient-to-r from-blue-950 via-blue-900 to-slate-900 py-14 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold sm:text-3xl">
-              Penerimaan Peserta Didik Baru &amp; Portal Orang Tua
+              Siap Menggunakan Portal Akademik SMA Negeri XYZ?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-blue-100 sm:text-base">
-              Calon siswa dapat mendaftar secara daring melalui formulir PPDB, dan Orang Tua dapat memantau presensi, nilai rapor, serta tagihan SPP anak melalui portal LMS.
+              Calon siswa dapat mendaftar melalui formulir PPDB, dan siswa, guru, maupun Orang Tua dapat masuk ke dashboard LMS sesuai hak akses masing-masing.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
