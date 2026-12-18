@@ -1,20 +1,90 @@
-import { Button } from '@sekolah-xyz/ui';
+'use client';
 
-export default function LmsHomePage() {
+import Link from 'next/link';
+import { LmsShell } from '../components/lms-shell';
+
+export default function LmsDashboardPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-16">
-      <p className="text-sm font-medium text-emerald-800">Portal Operasional LMS</p>
-      <h1 className="mt-2 text-4xl font-bold tracking-tight text-stone-900">
-        LMS & Keuangan SMA Negeri XYZ
-      </h1>
-      <p className="mt-4 max-w-2xl text-base text-stone-700">
-        Fondasi portal LMS aktif pada port 3001. Autentikasi multi-role dan modul akademik akan dibangun pada tahap berikutnya.
-      </p>
-      <div className="mt-8 flex gap-4">
-        <a href="http://localhost:3000">
-          <Button variant="outline">Kembali ke Website Profil</Button>
-        </a>
-      </div>
-    </main>
+    <LmsShell title="Dashboard Operasional">
+      {(user) => (
+        <div className="space-y-6">
+          <section
+            aria-labelledby="roles-heading"
+            className="rounded-lg border border-stone-200 bg-white p-6"
+          >
+            <h2 id="roles-heading" className="text-lg font-semibold text-stone-900">
+              Identitas &amp; Hak Akses Aktif
+            </h2>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div>
+                <dt className="text-xs font-medium uppercase text-stone-600">Nama</dt>
+                <dd className="mt-1 text-sm font-semibold text-stone-900">{user.name}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium uppercase text-stone-600">Email</dt>
+                <dd className="mt-1 text-sm text-stone-900">{user.email}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium uppercase text-stone-600">NISN / NIP</dt>
+                <dd className="mt-1 text-sm text-stone-900">{user.nisnNip ?? '-'}</dd>
+              </div>
+            </dl>
+            <div className="mt-5 border-t border-stone-200 pt-4">
+              <h3 className="text-sm font-semibold text-stone-900">Role &amp; Scope</h3>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {user.roles.map((role) => (
+                  <li
+                    key={role.id}
+                    className="rounded-md border border-emerald-800 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900"
+                  >
+                    {role.roleName} ({role.scopeType}
+                    {role.scopeId ? `: ${role.scopeId.slice(0, 8)}...` : ''})
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section aria-label="Menu Modul LMS" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Link
+              href="/akademik"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Akademik &amp; Jadwal</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Tahun ajaran, daftar kelas, mata pelajaran, dan jadwal pelajaran.
+              </p>
+            </Link>
+            <Link
+              href="/pembelajaran"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Materi &amp; Tugas</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Akses materi pembelajaran serta unggah dan kumpulkan tugas kelas.
+              </p>
+            </Link>
+            <Link
+              href="/presensi"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Presensi &amp; Izin</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Sesi QR dinamis per mapel, pengajuan izin/sakit, dan persetujuan wali kelas.
+              </p>
+            </Link>
+            <Link
+              href="/kas-kelas"
+              className="rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-emerald-800"
+            >
+              <h3 className="text-base font-semibold text-stone-900">Kas Kelas</h3>
+              <p className="mt-1 text-sm text-stone-700">
+                Mutasi iuran, pengeluaran dengan nota, dan persetujuan wali kelas.
+              </p>
+            </Link>
+          </section>
+        </div>
+      )}
+    </LmsShell>
   );
 }

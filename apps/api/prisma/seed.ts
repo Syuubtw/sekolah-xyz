@@ -293,6 +293,42 @@ async function main() {
     },
   });
 
+  await prisma.webPost.upsert({
+    where: { slug: 'tim-fisika-raih-medali-osn-kota' },
+    update: {},
+    create: {
+      authorId: superAdmin.id,
+      title: 'Tim Olimpiade Fisika Meraih Medali Perak OSN Tingkat Kota',
+      slug: 'tim-fisika-raih-medali-osn-kota',
+      excerpt:
+        'Perwakilan kelas X-IPA-1 berhasil meraih medali perak pada seleksi Olimpiade Sains Nasional bidang Fisika tingkat kota.',
+      content:
+        'Di bawah bimbingan Bapak Hendra Wijaya, M.Si., siswa SMA Negeri XYZ menuntaskan babak teori dan eksperimen dengan hasil memuaskan dan melaju ke tingkat provinsi.',
+      category: PostCategory.PRESTASI,
+      visibility: PostVisibility.PUBLIC,
+      status: PostStatus.PUBLISHED,
+      publishedAt: new Date('2025-08-18T09:30:00.000Z'),
+    },
+  });
+
+  await prisma.webPost.upsert({
+    where: { slug: 'sosialisasi-transparansi-kas-kelas-digital' },
+    update: {},
+    create: {
+      authorId: superAdmin.id,
+      title: 'Sosialisasi Pencatatan Kas Kelas Digital Bersama Wali Kelas',
+      slug: 'sosialisasi-transparansi-kas-kelas-digital',
+      excerpt:
+        'Bendahara kelas kini mencatat iuran dan pengeluaran beserta bukti nota secara terbuka melalui portal LMS.',
+      content:
+        'Setiap pengeluaran kas kelas di atas Rp 100.000 memerlukan persetujuan Wali Kelas sebelum saldo berkurang. Seluruh murid di kelas dapat memantau mutasi kas secara langsung.',
+      category: PostCategory.BERITA,
+      visibility: PostVisibility.PUBLIC,
+      status: PostStatus.PUBLISHED,
+      publishedAt: new Date('2025-09-02T10:00:00.000Z'),
+    },
+  });
+
   console.log('Seed completed:', {
     academicYear: `${academicYear.year} ${academicYear.semester}`,
     class: kelasX1.name,
